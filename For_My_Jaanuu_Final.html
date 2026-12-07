@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf3e4">
+<title>For my Jaanuu ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#fbf3e4;--red:#b3122f;--bur:#6d1230;--ink:#4a2a35}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Kalam,'Segoe Print','Bradley Hand',Georgia,serif;color:var(--ink);min-height:100dvh;overflow-x:hidden;background:radial-gradient(120% 80% at 0 0,#fde4e8,transparent 55%),radial-gradient(100% 70% at 100% 100%,#ece3fa,transparent 55%),var(--iv)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.scene{display:none;min-height:100dvh;padding:max(1.2rem,env(safe-area-inset-top)) 1rem max(2rem,env(safe-area-inset-bottom));flex-direction:column;align-items:center;justify-content:center;gap:.9rem;text-align:center;position:relative}
+.scene.on{display:flex;animation:fin .8s both}
+@keyframes fin{from{opacity:0;transform:translateY(14px)}}
+.hand{font-family:Caveat,'Segoe Script',cursive;font-weight:700;font-size:clamp(1.55rem,6vw,2.3rem);line-height:1.2;color:var(--bur);max-width:22em}
+.big{font-size:clamp(1.8rem,7vw,2.8rem)}
+.sub{font-size:clamp(1rem,3.8vw,1.2rem);max-width:30em;line-height:1.6}
+.date{font-family:Caveat,cursive;font-size:1.6rem;color:var(--red);transform:rotate(-2deg)}
+.hint{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05);opacity:.8}}
+.btn{font-family:Caveat,cursive;font-weight:700;font-size:1.4rem;padding:.5rem 1.4rem;min-height:48px;border-radius:999px;border:2px solid var(--bur);background:#fff6ef;color:var(--bur);cursor:pointer;box-shadow:3px 4px 0 rgba(109,18,48,.25);touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translate(2px,3px);box-shadow:none}
+.btn.pri{background:var(--bur);color:#ffeef2}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;width:min(100%,780px)}
+/* envelope */
+.env{position:relative;width:min(88vw,400px);aspect-ratio:1.5;border:0;background:none;cursor:pointer;perspective:900px;margin:1rem auto;font:inherit;-webkit-tap-highlight-color:transparent}
+.env>*{position:absolute;display:block;pointer-events:none}
+.e-back{inset:0;background:#e9d0ae;border-radius:6px;box-shadow:0 14px 30px rgba(90,40,50,.28);z-index:0}
+.e-letter{left:7%;right:7%;top:6%;bottom:6%;background:#fffaf0;border-radius:4px;z-index:1;display:grid;place-items:center;color:#e5a0b2;font-size:2rem;transition:transform 1.1s .7s cubic-bezier(.3,1,.3,1)}
+.e-front{inset:0;background:linear-gradient(160deg,#fbeedb,#f3dcc0);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:6px;z-index:2}
+.e-flap{left:0;right:0;top:0;height:56%;background:linear-gradient(#f9e9d2,#efd3b0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:2;transition:transform .9s .35s ease-in-out,z-index 0s .8s}
+.rb{z-index:3;background:linear-gradient(#f7a6bf,#ec7fa0);box-shadow:0 2px 6px rgba(120,30,60,.25);transition:transform .8s ease,opacity .8s}
+.rb1{left:0;right:0;top:44%;height:12%}.rb2{top:0;bottom:0;left:44%;width:12%}
+.e-addr{left:6%;right:6%;top:68%;z-index:3;font-family:Caveat,cursive;font-weight:700;font-size:clamp(1.05rem,4.8vw,1.55rem);color:var(--bur);text-shadow:0 0 4px #fbeedb,0 0 8px #fbeedb}
+.seal{left:50%;top:56%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0425e,#8e0f2c);color:#ffd6de;display:grid;place-items:center;font-size:clamp(1rem,5vw,1.7rem);box-shadow:0 3px 8px rgba(80,0,20,.4);z-index:4}
+.open .e-flap{transform:rotateX(180deg);z-index:0}
+.open .e-letter{transform:translateY(-38%) rotate(-1deg)}
+.open .rb1{transform:translateX(110%);opacity:0}.open .rb2{transform:translateY(110%);opacity:0}
+.open .seal{animation:crack .8s .1s both}
+@keyframes crack{35%{transform:translate(-50%,-50%) scale(1.25) rotate(-8deg)}to{transform:translate(-50%,-50%) scale(0) rotate(40deg);opacity:0}}
+.e2 .e-front{background:linear-gradient(160deg,#fffaf0,#f1e4d4)}.e2 .e-back{background:#e6d8c6}.e2 .e-flap{background:linear-gradient(#fffaf0,#efe0cc)}
+.pfw{right:3%;bottom:4%;width:42%;z-index:3}
+.pf{width:100%;display:block;filter:sepia(.25) saturate(.85);opacity:.92}
+.pt{position:fixed;width:14px;height:18px;border-radius:70% 0 70% 0;pointer-events:none;z-index:50}
+/* flowers */
+.bq{width:min(92vw,520px,max(260px,calc((100dvh - 240px)*.77)))}
+.bq svg{width:100%;height:auto;display:block;overflow:visible}
+.bl{transform-box:fill-box;transform-origin:center;animation:bl var(--t,1s) cubic-bezier(.22,1,.36,1) var(--d,0s) both paused}
+.st{stroke-dasharray:1;animation:gr 1.6s ease-out var(--d,0s) both paused}
+.go .bl,.go .st{animation-play-state:running}
+.off .bl,.off .st,.done .bl,.done .st{animation:none!important}
+@keyframes bl{from{transform:scale(var(--s,.05));opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes gr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.sway .sw{animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+@keyframes paperFold{0%{opacity:0;transform:perspective(500px) rotateY(var(--angle,-35deg)) scaleX(.35)}75%{opacity:1;transform:perspective(500px) rotateY(-4deg) scaleX(1.04)}100%{opacity:1;transform:none}}
+.go .wp{animation:paperFold 1.2s cubic-bezier(.18,.84,.28,1) var(--fd,9.6s) both;transform-box:fill-box;transform-origin:var(--origin,50% 100%)}
+.done .wp{animation:none!important;opacity:1;transform:none}
+@keyframes ribbonTie{0%{opacity:0;transform:scale(.08,.35) rotate(var(--tilt,0deg))}72%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+.go .rw{animation:ribbonTie .8s cubic-bezier(.2,.8,.25,1) var(--rd,10.6s) both;transform-box:fill-box;transform-origin:50% 50%}
+.done .rw{animation:none!important;opacity:1;transform:none}
+.mb{width:110px;animation:bob 2.4s ease-in-out infinite}.mb .al{transform:rotate(-50deg)}.mb .ar{transform:rotate(50deg)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.mbw{display:grid;place-items:center}
+@media(min-width:900px){#s2.on{flex-direction:row;gap:4vw}#s2 .bq{width:min(44vw,calc(90dvh*.77))}#s2 .txt{max-width:480px}}
+.txt{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+[data-p="2"].fin2{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+/* letter */
+#env2wrap,#paperWrap{display:flex;flex-direction:column;align-items:center;gap:1.2rem;width:100%}
+.paper{width:min(100%,660px);background:#fffaf0;padding:clamp(1.3rem,5vw,3rem);padding-left:clamp(2.8rem,9vw,4rem);text-align:left;font:400 clamp(1rem,2.7vw,1.12rem)/1.82 Georgia,'Times New Roman',serif;color:#4a2a35;box-shadow:0 18px 40px rgba(90,40,50,.25),0 0 0 1px #ecd9c0;border-radius:4px;transform-origin:top;animation:unfold 1.3s cubic-bezier(.2,.9,.3,1) both;background-image:linear-gradient(90deg,transparent 2.1rem,rgba(229,160,178,.5) 2.1rem,rgba(229,160,178,.5) calc(2.1rem + 1px),transparent calc(2.1rem + 1px)),linear-gradient(180deg,#fffdf7,#fff8eb)}
+.paper p{margin-bottom:1.1em;font-weight:400}.paper .d{font-family:Caveat,cursive;font-size:1.5rem;color:var(--red);text-align:right}
+.paper .sig{font-family:'Dancing Script',Caveat,cursive;font-size:2.1rem;color:var(--bur);text-align:right}
+.paper .pfr{display:flex;justify-content:flex-end}.paper .pfr .pf{width:min(46%,190px)}.paper .pfr.l{justify-content:flex-start}
+.dh,.stk{text-align:center;color:var(--red);opacity:.75;font-size:1.5rem;margin:.4rem 0 1rem}
+@keyframes unfold{from{transform:perspective(900px) rotateX(-75deg) scaleY(.2);opacity:0}}
+/* kissies */
+.stage{width:min(92vw,560px)}.stage svg{width:100%;height:auto;display:block}
+.bk{transform-box:fill-box;transform-origin:center}
+.msg{min-height:3.4em;font-family:Caveat,cursive;font-weight:700;font-size:clamp(1.3rem,4.6vw,1.8rem);max-width:30ch;color:var(--bur);line-height:1.25}
+.msg.pop{animation:pop2 .5s both}@keyframes pop2{from{transform:scale(.85);opacity:0}}
+.sec{display:flex;flex-direction:column;align-items:center;gap:.9rem;width:100%;margin-top:2rem;padding-top:1.6rem;border-top:2px dotted rgba(109,18,48,.3)}
+.note{background:#fff8e6;border:1px solid #e8cfa0;padding:1.1rem 1.4rem;max-width:22em;font-family:Caveat,cursive;font-weight:700;font-size:1.6rem;color:var(--bur);box-shadow:2px 6px 14px rgba(90,40,50,.2);transform-origin:top center;transform:rotate(-1.5deg);animation:unf .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes unf{from{transform:perspective(600px) rotateX(-85deg) scale(.4);opacity:0}}
+#note{min-height:5.5rem}
+#jar.sh{animation:wob .6s}@keyframes wob{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+#jar{width:140px}
+.fin{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;justify-content:center}.fin .bq{width:min(80vw,320px)}.fin .fl{width:120px}
+.fin .stage{width:min(90vw,380px)}
+.back{position:absolute;z-index:5;top:max(.75rem,env(safe-area-inset-top));left:max(.75rem,env(safe-area-inset-left));min-height:44px;padding:.35rem .9rem;border:1px solid rgba(109,18,48,.25);border-radius:999px;background:rgba(255,250,240,.85);color:var(--bur);font:700 1.25rem Caveat,cursive;cursor:pointer}
+.back:focus-visible,.btn:focus-visible,.env:focus-visible{outline:3px solid #d84672;outline-offset:3px}
+.env{max-width:100%}
+.stage{scroll-margin:20vh}
+#s4{justify-content:flex-start;padding-top:max(4rem,calc(env(safe-area-inset-top) + 3.2rem))}
+.paper p,.paper .d,.paper .sig{position:relative;z-index:1}
+.paper .pfr{position:relative;z-index:0}
+.st{stroke-linecap:round}
+@media(max-width:420px){
+ .scene{padding-left:.8rem;padding-right:.8rem}
+ .bq{width:min(92vw,calc((100dvh - 260px)*.68))}
+ #s2.on{gap:.65rem}
+ .paper{padding-right:1rem;font-size:1rem;line-height:1.8}
+ .paper .pfr .pf{width:min(43%,150px)}
+ .back{font-size:1.1rem}
+}
+@media(min-width:900px){#s4 .stage{width:min(72vw,640px)}}
+@media(min-width:900px) and (max-height:820px){
+ #s5{gap:.5rem;padding-top:1rem;padding-bottom:1rem}
+ #s5 .fin{gap:.6rem}
+ #s5 .fin .bq{width:min(26vw,250px)}
+ #s5 .fin .stage{width:min(28vw,310px)}
+ #s5 .hand{font-size:clamp(1.45rem,3.8vw,2rem)}
+ #s5 .sub{line-height:1.35}
+}
+/* scrapbook affection corner */
+#s4{padding-top:max(4rem,calc(env(safe-area-inset-top) + 3rem))}
+.affection-wrap{width:min(100%,1040px);display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.affection-heading{position:relative;display:grid;justify-items:center;gap:.45rem;width:100%;padding:.4rem 1rem .7rem}
+.scrap-label{display:inline-block;padding:.18rem .75rem;border-radius:999px;background:#fff2cf;color:#9a5c50;font:700 1.15rem Caveat,cursive;transform:rotate(-2deg)}
+.doodle-heart{font:1.35rem Caveat,cursive;color:#cf7188;letter-spacing:.18rem}
+.sticker-grid{width:min(100%,900px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .9rem;align-items:stretch}
+.sticker-tile{position:relative;min-width:0;min-height:145px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.12rem;padding:.45rem .45rem .7rem;border:1px solid #ead9c5;border-radius:7px 12px 8px 10px;background:var(--tile,#fffaf0);color:var(--bur);box-shadow:2px 6px 12px rgba(90,40,50,.12);cursor:pointer;transform:rotate(var(--tilt,0deg));transition:transform .2s,box-shadow .2s;touch-action:manipulation}
+.sticker-tile:before{content:"";position:absolute;top:-.32rem;left:calc(50% - 1.1rem);width:2.2rem;height:.62rem;background:#efb9b8;opacity:.72;transform:rotate(-3deg);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.sticker-tile:nth-child(3n+1){--tilt:-1.1deg}.sticker-tile:nth-child(3n){--tilt:1.2deg}
+.sticker-tile:hover{transform:translateY(-4px) rotate(0);box-shadow:3px 9px 16px rgba(90,40,50,.17)}
+.sticker-tile:focus-visible{outline:3px solid #d84672;outline-offset:3px}
+.sticker-art{width:min(100%,150px);height:88px;overflow:visible}
+.sticker-caption{font:700 clamp(1.05rem,3vw,1.42rem)/1.08 Caveat,cursive;text-align:center}
+.sticker-hint{font:italic .78rem Kalam,cursive;color:#9a7771}
+.comfort-section{position:relative;margin-top:.25rem;padding:2rem .4rem 1rem;border-top:2px dotted rgba(109,18,48,.25)}
+.comfort-stamp{position:absolute;top:-1.05rem;right:1.2rem;padding:.3rem .6rem;background:#dfead5;color:#54764d;font:700 1rem/1 Caveat,cursive;transform:rotate(5deg)}
+.comfort-grid{width:min(100%,780px)}
+.notes-section{padding-bottom:.5rem}
+.love-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
+.love-backdrop{position:absolute;inset:0;display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;padding:max(.75rem,env(safe-area-inset-top)) max(.75rem,env(safe-area-inset-right)) max(.75rem,env(safe-area-inset-bottom)) max(.75rem,env(safe-area-inset-left));background:rgba(53,21,34,.5)}
+.love-dialog{position:relative;width:min(100%,740px);max-height:calc(100dvh - 1.5rem);overflow:auto;padding:clamp(1.2rem,4vw,2rem);border:1px solid #ebd8c5;border-radius:14px 8px 14px 9px;background:radial-gradient(ellipse at 10% 0,#fff7ed,#fffaf0 55%,#fdf1e8);box-shadow:0 20px 60px rgba(36,9,23,.3);text-align:center;scrollbar-color:#d6a5a9 transparent}
+.love-dialog:focus{outline:none}
+.modal-close{position:sticky;z-index:2;float:right;top:0;width:46px;height:46px;border:1px solid #e2c4b8;border-radius:50%;background:#fff7ef;color:var(--bur);font:700 1.9rem/1 Caveat,cursive;cursor:pointer}
+.modal-close:focus-visible,#replayAction:focus-visible,#moreKissies:focus-visible{outline:3px solid #d84672;outline-offset:3px}
+.modal-label{clear:both;margin:.15rem auto .3rem}
+#loveTitle{clear:both;font-size:clamp(1.65rem,5vw,2.4rem)}
+.animation-stage{width:min(100%,600px);margin:.35rem auto .1rem}
+.love-stage{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 7px rgba(90,40,50,.1))}
+.love-message{max-width:38ch;min-height:2.6em;margin:.1rem auto .75rem;color:var(--bur);font:700 clamp(1.25rem,4vw,1.8rem)/1.25 Caveat,cursive}
+.modal-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.love-dialog .btn{font-size:clamp(1.15rem,3vw,1.45rem)}
+.character{stroke-linejoin:round;stroke-linecap:round}
+.character .hd{transform-box:view-box;transform-origin:0 -80px}
+.character .ar{transform-box:view-box;transform-origin:30px -54px}
+.character .al{transform-box:view-box;transform-origin:-30px -54px}
+.character .ear{transform-box:view-box;transform-origin:0 -112px}
+.eye-closed{opacity:0}
+.final-pair .bear-character .ar{transform:rotate(-92deg)}
+.final-pair .bunny-shift{transform:translateX(-22px)}
+.final-pair .bunny-character .al{transform:rotate(85deg)}
+.action-hug .bunny-shift{animation:approach-hug 4.4s cubic-bezier(.2,.8,.2,1) both}
+.action-hug .bear-character .ar{animation:bear-wrap 4.4s cubic-bezier(.2,.8,.2,1) both}
+.action-hug .bunny-character .al{animation:bunny-wrap 4.4s cubic-bezier(.2,.8,.2,1) both}
+.action-hug .bear-character .hd,.action-hug .bunny-character .hd{animation:soft-nuzzle 4.4s ease-in-out both}
+.action-hug .eye-open,.action-forehead .bunny-character .eye-open,.action-cheeks .bunny-character .eye-open,.action-godi .bunny-character .eye-open,.action-pat .bunny-character .eye-open,.action-comfort-tired .bunny-character .eye-open{animation:close-eyes 4.4s ease both}
+.action-hug .eye-closed,.action-forehead .bunny-character .eye-closed,.action-cheeks .bunny-character .eye-closed,.action-godi .bunny-character .eye-closed,.action-pat .bunny-character .eye-closed,.action-comfort-tired .bunny-character .eye-closed{animation:open-eyes 4.4s ease both}
+.action-forehead .bear-shift,.action-comfort-love .bear-shift{animation:bear-step-kiss 4.5s cubic-bezier(.2,.8,.2,1) both}
+.action-forehead .bear-character .hd,.action-comfort-love .bear-character .hd{animation:lean-forehead 4.5s cubic-bezier(.2,.8,.2,1) both}
+.action-forehead .bear-character .ar,.action-comfort-love .bear-character .ar{animation:hold-face 4.5s ease both}
+.action-forehead .bunny-shift,.action-comfort-love .bunny-shift{animation:receive-kiss 4.5s ease both}
+.action-cheeks .bear-shift{animation:bear-step-cheeks 5s cubic-bezier(.2,.8,.2,1) both}
+.action-cheeks .bear-character .hd{animation:two-cheeks 5s cubic-bezier(.2,.8,.2,1) both}
+.action-cheeks .bear-character .ar{animation:hold-face 5s ease both}
+.action-cheeks .bunny-character .hd{animation:shy-cheeks 5s ease both}
+.action-hand .bear-character{animation:shy-bend 4.8s ease-in-out both}
+.action-hand .bear-shift{animation:bear-step-hand 4.8s cubic-bezier(.2,.8,.2,1) both}
+.action-hand .bear-character .hd{animation:hand-kiss-lean 4.8s cubic-bezier(.2,.8,.2,1) both}
+.action-hand .bunny-shift{animation:bunny-hand-approach 4.8s ease both}
+.action-hand .hand-contact{animation:reach-paws 4.8s cubic-bezier(.2,.8,.2,1) both}
+.action-hand .hand-line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw-hand 4.8s cubic-bezier(.2,.8,.2,1) both}
+.action-godi .bunny-shift{animation:hug-pickup 6.4s cubic-bezier(.22,.82,.22,1) both}
+.action-godi .carry-back,.action-godi .carry-front{stroke-dasharray:1;stroke-dashoffset:1;animation:carry-support 6.4s ease both}
+.action-godi .carry-back-light,.action-godi .carry-front-light{animation:carry-light 6.4s ease both}
+.action-godi .bear-character .body{animation:bear-squat 6.4s ease both}
+.action-godi .bear-character .hd{animation:carry-kiss 6.4s cubic-bezier(.2,.8,.2,1) both}
+.action-godi .bunny-character .ar{animation:bunny-neck-hold 6.4s ease both}
+.action-pat .bear-shift{animation:bear-step-pat 4.8s ease both}
+.action-comfort-tired .bear-shift{animation:bear-step-comfort 4.8s ease both}
+.action-pat .bear-character .ar,.action-comfort-tired .bear-character .ar{animation:gentle-pats 4.8s ease-in-out both}
+.action-pat .bunny-character .hd,.action-comfort-tired .bunny-character .hd{animation:ear-pat 4.8s ease-in-out both}
+.action-comfort-tired .bunny-shift{animation:lean-on-bear 4.8s ease both}
+.action-comfort-rough .bear-shift{animation:bear-step-comfort 4.8s ease both}
+.action-comfort-rough .bear-character .ar{animation:comfort-arm 4.8s ease both}
+.action-comfort-rough .bunny-shift{animation:comfort-lean 4.8s ease both}
+.action-chocolate .gift-box,.action-extra .gift-box,.action-comfort-love .gift-box{animation:gift-reveal 4.6s cubic-bezier(.2,.8,.2,1) both}
+.action-chocolate .bunny-character .ar{animation:receive-gift 4.6s ease both}
+.action-chocolate .bunny-character .al{animation:bunny-offer-paw 4.6s ease both}
+.action-chocolate .bunny-shift{animation:accept-gift 4.6s ease both}
+.action-kiss .bear-character .ar{animation:blow-kiss 2.5s ease-in-out infinite}
+.action-extra .bear-character .ar,.action-comfort-love .bear-character .ar{animation:offer-gift 4.6s ease both}
+.action-extra .bear-shift{animation:bear-step-extra 4.6s ease both}
+.action-extra .bear-character .al{animation:extra-embrace 4.6s ease both}
+.action-extra .bunny-shift{animation:accept-love 4.6s ease both}
+.action-extra .bunny-character .al{animation:bunny-wrap 4.6s ease both}
+.action-extra .bear-character .hd,.action-extra .bunny-character .hd{animation:soft-nuzzle 4.6s ease both}
+.action-extra .gift-heart{animation:gift-heart-rise 4.6s ease both;transform-box:fill-box;transform-origin:50% 100%}
+.action-extra .gift-lid,.action-comfort-love .gift-lid{animation:gift-open 4.6s ease both;transform-box:fill-box;transform-origin:0 100%}
+.action-hug .love-heart,.action-forehead .love-heart,.action-cheeks .love-heart,.action-godi .love-heart,.action-extra .love-heart,.action-comfort-love .love-heart{animation:heart-float 2.4s ease-in-out 2 both}
+.action-forehead .forehead-kiss,.action-comfort-love .forehead-kiss{animation:kiss-land 4.5s ease both}
+.action-cheeks .cheek-kiss-first{animation:cheek-first 5s ease both}
+.action-cheeks .cheek-kiss-second{animation:cheek-second 5s ease both}
+.action-godi .forehead-kiss{animation:carry-heart 6.4s ease both}
+.action-comfort-love .bear-shift{animation:bear-step-kiss 4.5s cubic-bezier(.2,.8,.2,1) both}
+.action-hand .hand-kiss{animation:hand-kiss-land 4.8s ease both}
+.carry-back,.carry-front,.hand-contact,.gift-box,.kiss-mark,.love-heart{opacity:0}
+.kiss-mark,.love-heart{transform-box:fill-box;transform-origin:50% 50%}
+.carry-back-light,.carry-front-light{opacity:0}
+.bunny-shift{transform-box:fill-box;transform-origin:50% 50%}
+.bear-shift{transform-box:fill-box;transform-origin:50% 85%}
+@keyframes approach-hug{0%,12%{transform:none}30%{transform:translate(-28px,4px) rotate(-2deg)}48%,100%{transform:translate(-62px,-2px) rotate(-4deg)}}
+@keyframes bear-wrap{0%,18%{transform:rotate(0)}38%{transform:rotate(-38deg)}58%,100%{transform:rotate(-82deg)}}
+@keyframes bunny-wrap{0%,35%{transform:rotate(0)}55%,100%{transform:rotate(78deg)}}
+@keyframes soft-nuzzle{0%,42%{transform:rotate(0)}64%,100%{transform:rotate(5deg)}}
+@keyframes close-eyes{0%,30%{opacity:1}46%,100%{opacity:0}}
+@keyframes open-eyes{0%,30%{opacity:0}46%,100%{opacity:1}}
+@keyframes bear-step-kiss{0%,14%{transform:none}32%{transform:translateX(32px)}54%,100%{transform:translateX(44px)}}
+@keyframes bear-step-cheeks{0%,12%{transform:none}28%,38%{transform:translateX(38px)}72%,100%{transform:translateX(52px)}}
+@keyframes bear-step-hand{0%,18%{transform:none}37%,60%{transform:translateX(10px)}82%,100%{transform:translateX(12px)}}
+@keyframes bear-step-pat{0%,18%{transform:none}35%,100%{transform:translateX(50px)}}
+@keyframes bear-step-comfort{0%,20%{transform:none}40%,100%{transform:translateX(38px)}}
+@keyframes bear-step-extra{0%,22%{transform:none}44%,100%{transform:translateX(40px)}}
+@keyframes lean-forehead{0%,15%{transform:translate(0,0) rotate(0)}34%{transform:translate(38px,-8px) rotate(8deg)}53%,66%{transform:translate(58px,-40px) rotate(15deg)}78%,100%{transform:translate(54px,-38px) rotate(12deg)}}
+@keyframes hold-face{0%,20%{transform:rotate(0)}42%,100%{transform:rotate(-42deg)}}
+@keyframes receive-kiss{0%,18%{transform:translate(0,0)}42%,100%{transform:translate(-18px,2px) rotate(-4deg)}}
+@keyframes two-cheeks{0%,12%{transform:none}28%,38%{transform:translate(76px,9px) rotate(12deg)}50%,58%{transform:translate(65px,8px) rotate(2deg)}72%,82%{transform:translate(94px,10px) rotate(-11deg)}100%{transform:translate(84px,8px) rotate(-7deg)}}
+@keyframes shy-cheeks{0%,30%{transform:rotate(0)}48%,100%{transform:rotate(-5deg)}}
+@keyframes shy-bend{0%,18%{transform:none}35%,72%{transform:translateY(12px)}100%{transform:translateY(8px)}}
+@keyframes hand-kiss-lean{0%,20%{transform:none}38%{transform:translate(28px,14px) rotate(8deg)}58%,74%{transform:translate(50px,7px) rotate(15deg)}88%,100%{transform:translate(46px,5px) rotate(12deg)}}
+@keyframes bunny-hand-approach{0%,20%{transform:none}42%,100%{transform:translate(-10px,0)}}
+@keyframes bunny-offer-paw{0%,24%{transform:rotate(0)}42%{transform:rotate(24deg)}62%,100%{transform:rotate(52deg)}}
+@keyframes reach-paws{0%,16%{opacity:0}37%{opacity:.75}57%,100%{opacity:1}}
+@keyframes draw-hand{0%,16%{stroke-dashoffset:1}37%{stroke-dashoffset:.48}57%,100%{stroke-dashoffset:0}}
+@keyframes hug-pickup{0%,9%{transform:none}19%{transform:translate(-4px,4px) rotate(1deg)}31%{transform:translate(-12px,-8px) rotate(-2deg)}45%{transform:translate(-22px,-28px) rotate(-4deg)}61%,76%{transform:translate(-28px,-46px) rotate(-5deg)}84%{transform:translate(-29px,-48px) rotate(-4deg)}90%,100%{transform:translate(-28px,-46px) rotate(-5deg)}}
+@keyframes carry-support{0%,18%{opacity:0;stroke-dashoffset:1}36%{opacity:.9;stroke-dashoffset:.55}56%,100%{opacity:1;stroke-dashoffset:0}}
+@keyframes carry-light{0%,34%{opacity:0}56%,100%{opacity:.8}}
+@keyframes carry-heart{0%,72%{opacity:0;transform:scale(.3)}88%,100%{opacity:1;transform:scale(1)}}
+@keyframes bear-squat{0%,19%{transform:none}31%{transform:translateY(12px) scaleY(.95)}48%{transform:translateY(5px)}62%,100%{transform:none}}
+@keyframes carry-kiss{0%,76%{transform:none}86%{transform:translate(48px,-27px) rotate(13deg)}93%,100%{transform:translate(44px,-25px) rotate(10deg)}}
+@keyframes bunny-neck-hold{0%,48%{transform:rotate(0)}64%,100%{transform:rotate(-90deg)}}
+@keyframes gentle-pats{0%,16%{transform:rotate(0)}30%{transform:rotate(-103deg)}40%,50%{transform:rotate(-90deg)}58%,68%{transform:rotate(-103deg)}76%,86%{transform:rotate(-90deg)}100%{transform:rotate(-96deg)}}
+@keyframes ear-pat{0%,35%{transform:rotate(0)}47%{transform:rotate(8deg)}58%{transform:rotate(-7deg)}70%{transform:rotate(8deg)}82%,100%{transform:rotate(0)}}
+@keyframes lean-on-bear{0%,24%{transform:none}46%,100%{transform:translate(-38px,3px) rotate(-7deg)}}
+@keyframes comfort-arm{0%,22%{transform:rotate(0)}44%,100%{transform:rotate(-78deg)}}
+@keyframes comfort-lean{0%,25%{transform:none}48%,100%{transform:translate(-34px,1px) rotate(-5deg)}}
+@keyframes gift-reveal{0%,18%{opacity:0;transform:translate(-32px,3px) scale(.7)}34%{opacity:0;transform:translate(-32px,3px) scale(.7)}52%{opacity:1;transform:translate(0,0) scale(1.12)}68%,100%{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes receive-gift{0%,52%{transform:rotate(0)}70%,100%{transform:rotate(-46deg)}}
+@keyframes accept-gift{0%,50%{transform:none}72%,100%{transform:translate(-18px,0)}}
+@keyframes blow-kiss{0%,40%{transform:rotate(0)}55%{transform:rotate(-73deg)}72%{transform:rotate(-40deg)}100%{transform:rotate(-70deg)}}
+@keyframes offer-gift{0%,25%{transform:rotate(0)}48%,100%{transform:rotate(-66deg)}}
+@keyframes accept-love{0%,38%{transform:none}58%,100%{transform:translate(-55px,-2px) rotate(-3deg)}}
+@keyframes extra-embrace{0%,65%{transform:rotate(0)}82%,100%{transform:rotate(75deg)}}
+@keyframes gift-heart-rise{0%,48%{opacity:0;transform:translateY(12px) scale(.1)}65%{opacity:1;transform:translateY(-28px) scale(1.25)}78%,100%{opacity:1;transform:translateY(-34px) scale(1.15)}}
+@keyframes gift-open{0%,48%{transform:none}64%,100%{transform:translate(-5px,-19px) rotate(-33deg)}}
+@keyframes heart-float{0%,15%{opacity:0;transform:translateY(10px) scale(.5)}40%{opacity:1;transform:translateY(-4px) scale(1)}78%{opacity:1;transform:translateY(-20px) scale(1)}100%{opacity:0;transform:translateY(-34px) scale(.9)}}
+@keyframes kiss-land{0%,22%{opacity:0;transform:scale(.3)}42%,80%{opacity:1;transform:scale(1)}100%{opacity:.75;transform:scale(.95)}}
+@keyframes hand-kiss-land{0%,52%{opacity:0;transform:scale(.3)}70%,100%{opacity:1;transform:scale(1)}}
+@keyframes cheek-first{0%,26%{opacity:0;transform:scale(.3)}34%,43%{opacity:1;transform:scale(1)}49%,100%{opacity:0;transform:scale(.8)}}
+@keyframes cheek-second{0%,64%{opacity:0;transform:scale(.3)}74%,88%{opacity:1;transform:scale(1)}100%{opacity:.7;transform:scale(.9)}}
+@media(min-width:900px){.sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}.sticker-tile{min-height:164px}.comfort-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.sticker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem .6rem}.sticker-tile{min-height:132px;padding:.35rem}.sticker-art{height:74px}.sticker-caption{font-size:1.12rem}.love-backdrop{padding:.35rem}.love-dialog{max-height:calc(100dvh - .7rem);padding:.8rem .7rem 1rem}.animation-stage{width:100%;margin:.05rem auto}.love-message{font-size:1.28rem;margin:.05rem auto .45rem}.love-dialog .btn{min-height:46px;padding:.35rem .8rem}.modal-close{width:44px;height:44px}.comfort-section{padding-top:1.5rem}}
+@media(max-height:650px){.love-dialog{padding:.55rem 1.1rem}#loveTitle{font-size:clamp(1.5rem,3.8vw,1.9rem);line-height:1.05}.animation-stage{width:min(100%,460px);margin:.1rem auto}.love-message{min-height:0;font-size:clamp(1.08rem,2.4vw,1.35rem);line-height:1.18;margin:.1rem auto .35rem}.love-dialog .btn{min-height:42px}}
+.new-love-stage{display:block;width:100%;height:auto;overflow:hidden}
+.sticker-art{height:100px;width:100%;max-width:180px}
+.animation-stage{max-width:520px}
+.love-dialog{overscroll-behavior:contain}
+#s2 .bq{width:min(88vw,480px)}
+@media(min-width:900px){#s2 .bq{width:min(43vw,calc(85dvh*.77))}}
+@media(max-width:520px){.sticker-art{height:88px}.paper{padding-left:2.3rem;background-image:linear-gradient(90deg,transparent 1.7rem,#e5a0b277 1.7rem,#e5a0b277 calc(1.7rem + 1px),transparent calc(1.7rem + 1px)),linear-gradient(#fffdf7,#fff8eb)}}
+@media(max-width:520px) and (max-height:700px){#s2 .bq{width:min(86vw,310px)}}
+@media(max-width:520px) and (max-height:650px){
+ #s1{padding:max(.45rem,env(safe-area-inset-top)) .8rem max(.45rem,env(safe-area-inset-bottom));gap:.45rem}
+ #s1 .big{font-size:clamp(1.45rem,6vw,1.8rem);line-height:1.08}
+ #s1 .env{width:min(74vw,240px);margin:.25rem auto}
+ #s1 .sub{font-size:.98rem;line-height:1.35}
+ #s1 .date{font-size:1.4rem}
+ #s1 .mb{width:86px}
+ #s1 .hint{font-size:1.3rem}
+}
+@media(max-width:900px) and (max-height:430px){
+ #s1{padding:max(.25rem,env(safe-area-inset-top)) .75rem max(.25rem,env(safe-area-inset-bottom));gap:.2rem}
+ #s1 .big{font-size:clamp(1.2rem,4vh,1.5rem);line-height:1.05}
+ #s1 .env{width:min(70vw,272px);margin:.15rem auto}
+ #s1 .env .e-addr{font-size:clamp(.78rem,2.4vh,1rem);line-height:1.05}
+ #s1 .sub{font-size:clamp(.85rem,2.4vh,1rem);line-height:1.2}
+ #s1 .date{font-size:1.25rem}
+ #s1 .mb{width:64px}
+ #s1 .hint{font-size:1.05rem}
+}
+.bl{transform-box:view-box}
+.scene:not(.on) *{animation-play-state:paused!important}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div id="pet"></div><noscript><p style="padding:1rem;text-align:center">Please enable JavaScript to open your little gift.</p><style>#s1,#s3 #env2wrap,#toKiss{display:none!important}#s3{display:flex!important}#paperWrap[hidden]{display:flex!important}</style></noscript>
+
+<section id="s1" class="scene on">
+ <p class="hand big">Happy Letter Writing Day, meri jaanuu.</p>
+ <button class="env" id="env1" aria-label="Tap to open your little gift"></button>
+ <p class="sub">Sadly, I can't give you a handmade letter today, so I made you a little something instead.</p>
+ <p class="date">7 December 2026</p>
+ <div class="mbw" id="bear1"></div>
+ <p class="hand hint">Tap to open your little gift, bachuu.</p>
+</section>
+
+<section id="s2" class="scene" data-ph="0">
+ <div class="bq" id="bq"></div>
+ <div class="txt">
+  <h2 class="hand" data-p="01">Since I can't give you real flowers today...</h2>
+  <button class="btn pri" id="bloomBtn" data-p="0">These are for you, jaanuu ♡</button>
+  <button class="btn" id="skipBtn" data-p="1">Skip ›</button>
+  <div class="fin2" data-p="2">
+   <h2 class="hand">Your favourite flowers, for my favourite person.</h2>
+   <p class="sub">Kaash khud aake de paata, but abhi ke liye ye meri bachuu ke liye.</p>
+   <p class="sub">Asli wale bhi milenge aapko, madam ji hehe.</p>
+   <div class="mbw" id="bear2"></div>
+   <button class="btn pri" id="toLetter">There's a letter for you too ♡</button>
+   <button class="btn" id="replay">Replay the flowers</button>
+  </div>
+ </div>
+</section>
+
+<section id="s3" class="scene">
+ <div id="env2wrap">
+  <p class="hand">One more thing, jaanuu...</p>
+  <button class="env e2" id="env2" aria-label="Tap to open your letter"></button>
+  <p class="hand hint">Tap to open your letter ♡</p>
+ </div>
+ <div id="paperWrap" hidden>
+ <article class="paper">
+  <div class="pfr" id="pf1"></div>
+  <p class="d">7 December 2026</p>
+  <p>To my prettiest little girl,</p>
+  <p>Helloooo meri jaanuu,</p>
+  <p>Apparently aaj Letter Writing Day hai, and obviously meri bachuu ke liye ek letter toh banta tha hehe. Sadly, mein aapko ek actual handmade letter nahi de sakta aaj. Kaash aap mere paas hoti toh mein apne haathon se aapke liye letter likhta, aapke favourite flowers leke aata aur khud aapko deta. Phir aapki pyaari si shakal dekhta jab aap letter padh rahi hoti. But since meri madam ji itni door baithi hain, I thought I'd make you a little digital one instead.</p>
+  <p>And obviously flowers bhi aapke favourites hi hone the. Lilies, roses and tulips, sab meri bachuu ke liye. Abhi virtual wale se kaam chala lo jaanuu, asli wale bhi milenge aapko hehe.</p>
+  <div class="stk" data-k="flowers"></div>
+  <p>Sometimes I think about how randomly we became friends on 25th May 2025. Neither of us had any idea what was going to happen, and mujhe toh bilkul bhi nahi pata tha ki ek din ye ladki meri itni favourite ban jaayegi. I still remember how you used to get worried whenever I disappeared for a while and how you'd check if I was okay. Those little things genuinely meant so much to me. Somewhere between all our random conversations and me ruining my sleep schedule just to talk to you, I started falling for you.</p>
+  <p>And look at us now, jaanuu. In just five days, it'll be a whole year since we started dating. Itni jaldi kaise nikal gaya itna saara time? And somehow meri aapke saamne abhi bhi wahi haalat ho jaati hai jo pehle hoti thi.</p>
+  <p>I still remember Eid when you held my arm for the first time and I was literally shivering. And then Pacific Mall mein bhi aapne mera arm pakda and meri haalat itni kharab thi ki mein sambar tak nahi kha paa raha tha properly. Matlab yaall, aap bas mere paas thi aur mera pura nervous system hi kharab ho gaya tha.</p>
+  <div class="dh">♡ ♡ ♡</div>
+  <p>Our first hug on 1st October, when I almost cried on your shoulder, our first handhold near the 9 number park, and the first time you kissed my cheek. I wish I could explain how happy those little moments made me. Even now, whenever I randomly remember them, I end up smiling like an idiot.</p>
+  <p>And remember the first bouquet I gave you? Aap pehli ladki ho jisko maine flowers diye hain, and I genuinely hope I get to give you so many more. Mujhe bohot acha lagta hai aapke liye choti choti cheezein karna. Flowers, chocolates, cakes, random chijji, whatever reminds me of my bachuu. Sometimes I see something cute and my first thought is literally ki ye meri jaanuu ko acha lagega.</p>
+  <p>And yaall, you're so pretty. Your brown eyes, your eyelashes, your smile, those little moles near your lips and chin, everything about you is so pyaara. Brown wasn't even my favourite colour before you and now your eyes are literally my wallpaper. Sometimes I just look at them and think ki how is someone this pretty?</p>
+  <p>But more than how pretty you are, I love the person you are. I love your little habits, your random pictures, your fit checks, your voice notes, the little updates about your day and the way you sometimes become so playful around me. Mujhe bohot acha lagta hai jab meri bachuu apni choti choti baatein mere saath share karti hai. Even if it's something completely random, I love hearing it because it's coming from you.</p>
+  <p>And your laugh, jaanuu. Yaall, aapki hasi sunke mujhe khud itni khushi hone lagti hai. Sometimes when you're smiling, I genuinely forget what I was about to say because I'm just looking at you and smiling too.</p>
+  <div class="stk" data-k="none"></div>
+  <p>I still have that voice note of yours where you told me how you felt while I was asleep. I don't think you realise how much that little voice note means to me. Sometimes I listen to it again and it makes me feel so close to you, even when you're miles away. I love those little moments when you let me see what's going on inside that pyaara sa dimaag of yours.</p>
+  <p>And meri jaanuu, I hope you know that you don't always have to be happy or energetic around me. Aap thaki hui ho, mood acha nahi hai, social battery khatam hai ya bas chup rehne ka mann hai, that's completely okay. I love you just as much on those days. Aapko mere saamne kuch prove karne ki zarurat nahi hai, and you don't have to do anything special to deserve my love.</p>
+  <p>Ik you're someone who likes handling things on your own, and I genuinely admire how independent you are. But whenever you feel like sharing something with me, whether it's something important or the smallest little inconvenience in your day, I'll always be happy to listen. I want you to feel comfortable around me, at your own pace. I hope my presence in your life makes your days a little lighter, not heavier.</p>
+  <p>We've had our difficult moments too, and I know there have been times when I haven't understood you as well as I should have. But I'm grateful for how much we've learned about each other and how we've grown together. I want to keep learning the little things that make you feel loved, understood and comfortable. Not because everything has to be perfect, but because you're someone I genuinely care about.</p>
+  <div class="dh">♡ ♡ ♡</div>
+  <p>I wish I could be there for all the ordinary little moments too. Walking with you, holding your hand, getting you your favourite chijji, sitting beside you while you study, giving you random forehead kissies and just being around you. We don't always have to do something special. Aap mere paas ho, mere liye woh bhi kaafi hai.</p>
+  <p>Sometimes I imagine us just roaming around together, aap mera arm pakad ke chal rahi ho, mein beech beech mein aapko dekh ke blush kar raha hu and we're talking about the most random things possible. Mujhe woh choti choti cheezein bhi aapke saath experience karni hain.</p>
+  <p>Abhi toh mein Bhondu ko hug karke so leta hu aur imagine karta hu ki aap ho meri baahon mein. Aapki di hui ring mere necklace pe hai, aapka jhumka mere keychain pe hai aur apni photo strips bhi mein bag mein leke ghoomta hu. At least meri jaanuu ki itni saari choti choti yaadein toh mere paas hain.</p>
+  <p>And whenever I miss you a little extra, I end up looking at your pictures and giving them kissies. Haan haan ik, aapka boyfriend thoda sa pagal hai, but kya karu meri bachuu itni pyaari jo hai.</p>
+  <div class="stk" data-k="letter"></div>
+  <p>I genuinely hope you see yourself a little more kindly, jaanuu. I wish you could see all the beautiful little things about yourself that I get to see. Not just when you're dressed up or when you're having a good day, but even when you're tired, when your hair is messy, when you're sleepy or when you don't feel particularly pretty. You're still my same pyaari si bachuu.</p>
+  <p>I hope life gives you so many reasons to smile. I hope all the things you're working hard for slowly fall into place. I hope you get enough rest, eat lots of yummy chijji and get to enjoy the little things you love. And whenever things get a little difficult, I hope you're gentle with yourself. Meri jaanuu deserves kindness from herself too.</p>
+  <p>And I'm genuinely proud of you, jaanuu. Not just for the things you achieve but also for all those little efforts that nobody else gets to see. Even on the days when you feel like you haven't done enough, I hope you give yourself a little credit. Aapko har din apna hundred percent dene ki zarurat nahi hai. Thoda aaram karna, apna dhyaan rakhna aur apne saath bhi utna hi pyaar se rehna jitna aap dusro ke saath rehti ho.</p>
+  <div class="dh">♡ ♡ ♡</div>
+  <p>I made this little website simply because I wanted to do something sweet for you today. I wanted to give you flowers and a letter, and distance wasn't going to stop me from finding some silly little way of doing that.</p>
+  <p>And since I can't physically hug you or give you kissies rn, maine uska bhi thoda sa jugaad kiya hai hehe. Letter ke baad dekhna meri bachuu ke liye aur kya kya hai.</p>
+  <p>I hope whenever you randomly open this again, you smile a little. Maybe you'll look at the flowers, read a few lines and remember that there's a boy sitting miles away who gets ridiculously happy just seeing your pyaari si smile.</p>
+  <p>January mein jab milenge na, meri bachuu ko ek bohot tight wali huggie dunga. Aur forehead kissies, cheek kissies, aur hopefully iss baar aapka haath pakad ke meri haalat itni kharab nahi hogi. Dekhte hain hehe.</p>
+  <p>Happy Letter Writing Day, meri jaanuu.</p>
+  <p>Thank you for being the person you are, for all the little memories we've made and for all the ordinary days you've made a little more special just by being a part of them.</p>
+  <p>I love you so much, meri jaanuu, meri bachuu, meri pyaari si madam ji, meri prettiest little girl.</p>
+  <p>I hope meri bachuu ke chehre pe abhi ek choti si smile hai.</p>
+  <p>Sending you ek tight wali huggie, ek forehead kissie, dono cheeks pe kissies aur thoda sa extra pyaar.</p>
+  <p>MUAHHHH ❤</p>
+  <p>With lots of love,</p>
+  <p class="sig">Your Bhondu</p>
+  <div class="pfr l" id="pf2"></div>
+ </article>
+ <button class="btn pri" id="toKiss">Waittt, there's more for you ♡</button>
+ </div>
+</section>
+
+<section id="s4" class="scene">
+ <div class="affection-wrap">
+  <header class="affection-heading">
+   <span class="scrap-label">a little handwritten reminder ♡</span>
+   <h2 class="hand big">Bachuu's little pyaar corner ♡</h2>
+   <p class="sub">Take as much pyaar as you want, madam ji. Sab free hai hehe.</p>
+   <span class="doodle-heart" aria-hidden="true">♡　♡　♡</span>
+  </header>
+  <div class="sticker-grid" id="affectionGrid" aria-label="Little affection stickers"></div>
+
+  <section class="sec comfort-section" aria-labelledby="comfortTitle">
+   <span class="comfort-stamp" aria-hidden="true">for your<br>soft days ♡</span>
+   <h3 class="hand" id="comfortTitle">For whenever meri bachuu needs a little extra pyaar.</h3>
+   <div class="sticker-grid comfort-grid" id="comfortGrid" aria-label="Comfort stickers"></div>
+  </section>
+
+  <section class="sec notes-section">
+   <h3 class="hand">Little love notes</h3>
+   <svg id="jar" viewBox="0 0 160 190" aria-hidden="true">
+    <g transform="rotate(-12 60 130)"><rect x="46" y="96" width="34" height="26" rx="3" fill="#fbd0da" stroke="#d99fb1"/><path d="M63 96V122" stroke="#d99fb1"/></g>
+    <g transform="rotate(16 100 120)"><rect x="84" y="90" width="34" height="26" rx="3" fill="#e2d7f6" stroke="#b9a3ee"/><path d="M101 90V116" stroke="#b9a3ee"/></g>
+    <g transform="rotate(4 80 150)"><rect x="62" y="132" width="36" height="28" rx="3" fill="#fff4d6" stroke="#e8cfa0"/><path d="M80 132V160" stroke="#e8cfa0"/></g>
+    <g transform="rotate(-22 52 150)"><rect x="38" y="140" width="30" height="24" rx="3" fill="#ffd9c7" stroke="#e6a98f"/></g>
+    <g transform="rotate(24 112 150)"><rect x="96" y="138" width="30" height="24" rx="3" fill="#fbd0da" stroke="#d99fb1"/></g>
+    <path d="M40 44Q28 62 28 92V160Q28 182 50 182H110Q132 182 132 160V92Q132 62 120 44Z" fill="#fff" fill-opacity=".35" stroke="#b79ab0" stroke-width="3"/>
+    <rect x="42" y="26" width="76" height="18" rx="5" fill="#c9808f"/><path d="M80 18c-6-9-16-1-8 5l8 6l8-6c8-6-2-14-8-5z" fill="#e5254f"/>
+   </svg>
+   <button class="btn" id="pick">Pick a little note</button>
+   <div id="note" aria-live="polite"></div>
+  </section>
+  <button class="btn pri" id="toEnd" style="margin-top:1.5rem">That's all, I think ♡</button>
+ </div>
+</section>
+
+<div id="loveModal" class="love-modal" hidden>
+ <div class="love-backdrop" data-modal-dismiss>
+  <section class="love-dialog" role="dialog" aria-modal="true" aria-labelledby="loveTitle" tabindex="-1">
+   <button class="modal-close" id="closeLove" type="button" aria-label="Close this little moment">×</button>
+   <span class="scrap-label modal-label">just for you ♡</span>
+   <h2 class="hand" id="loveTitle"></h2>
+   <div class="animation-stage" id="popupStage"></div>
+   <p class="love-message" id="loveMessage" aria-live="polite"></p>
+   <div class="modal-actions">
+    <button class="btn" id="replayAction" type="button">Replay this little moment</button>
+    <button class="btn pri" id="moreKissies" type="button" hidden>Ek aur chahiye ♡</button>
+   </div>
+  </section>
+ </div>
+</div>
+
+<section id="s5" class="scene">
+ <div class="fin">
+  <div class="bq done sway" id="bq5"></div>
+  <div>
+   <svg class="fl" viewBox="0 0 120 90" aria-label="A folded letter"><rect x="8" y="14" width="104" height="66" rx="4" fill="#fffaf0" stroke="#d9c0a8" stroke-width="2"/><path d="M8 14L60 52L112 14M8 80L50 46M112 80L70 46" fill="none" stroke="#d9c0a8" stroke-width="2"/><circle cx="60" cy="52" r="10" fill="#b3122f"/><path d="M60 58c-6-5-8-9-4-11c2-1 3 0 4 2c1-2 2-3 4-2c4 2 2 6-4 11z" fill="#ffd6de"/></svg>
+  </div>
+  <div class="stage" id="st3"></div>
+ </div>
+ <h2 class="hand big">That's all for today, meri madam ji.</h2>
+ <p class="sub">Until I can give you real flowers, handwritten letters, huggies and kissies...</p>
+ <p class="sub">Here's a little piece of my love, from miles away.</p>
+ <p class="hand">Happy Letter Writing Day, meri jaanuu.</p>
+ <p class="hand">With love, your Bhondu ♡</p>
+ <div style="display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center">
+  <button class="btn" id="a1">See my flowers again.</button>
+  <button class="btn" id="a2">Read my letter again.</button>
+  <button class="btn pri" id="a3">More kissies.</button>
+ </div>
+</section>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ---------- gradients ---------- */
+const sh=(h,f)=>'#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,'0')).join('');
+let sd=11;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+const G=[];const lg=(id,c)=>G.push(`<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0">${c.map((x,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${x}"/>`).join('')}</linearGradient>`);
+const roses=[['#7a0c22','#c9132f'],['#8f1238','#e23a62'],['#a01e4a','#f06292'],['#c9456f','#fbb4c8'],['#e57a9b','#fde0e8']];
+const tul=[['#b0124f','#f48fb1'],['#4b1f8c','#b794f6'],['#e09b00','#ffe45e'],['#ee7d4b','#ffd2ae'],['#d6301f','#ff9b86']];
+roses.forEach((p,i)=>{lg('ra'+i,[p[0],p[1]]);lg('rb'+i,[sh(p[0],.6),p[0]])});
+tul.forEach((p,i)=>{lg('ta'+i,[sh(p[0],1.1),p[1]]);lg('tb'+i,[sh(p[0],.75),p[0]])});
+lg('lb0',['#d81b60','#f6a0c0','#fdeaf1']);lg('ls0',['#c2185b','#ec407a','#f48fb1']);lg('lb1',['#e6dca0','#fff8ef','#ffffff']);lg('ls1',['#d2e29a','#f4eed9','#fffdf8']);
+lg('lf0',['#2f6b3a','#7bb865']);lg('lf1',['#3a7a40','#a3cf7a']);lg('pc',['#f1e0c6','#fffaf0']);lg('pb',['#e8a4b6','#fbd9e1']);lg('bw',['#7a1233','#d4446a']);
+lg('bearfur',['#a96342','#cf9466','#e9bc91']);lg('bearbelly',['#d9ae82','#f3d9b8','#f8e9d2']);lg('bunnyfur',['#d8c8b7','#f5e9db','#fffaf2']);lg('bunnybelly',['#f0e2d3','#fffaf3']);lg('earpink',['#d9829a','#f3b4c3']);lg('softblush',['#ed8299','#ffc2c4']);
+G.push('<radialGradient id="gl"><stop offset="0" stop-color="#fff3a8"/><stop offset=".5" stop-color="#ffd0e0" stop-opacity=".7"/><stop offset="1" stop-color="#ffd0e0" stop-opacity="0"/></radialGradient>');
+G.push('<linearGradient id="rs" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a0010" stop-opacity=".6"/><stop offset=".5" stop-color="#2a0010" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>');
+$('#defs').innerHTML=G.join('');
+/* ---------- flower components (all drawn facing the viewer) ---------- */
+function rose(x,y,s,rot,p,d){
+ const Pd='M0 0C-20-4-43-19-47-39C-51-57-40-72-25-72C-12-72-8-58-4-48C-3-64 4-78 18-76C39-73 48-53 43-35C38-15 17-3 0 0Z',L=[[7,1],[6,.82],[5,.64],[4,.47],[3,.32]];
+ let o=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" class="fsh">`;
+ L.forEach(([n,k],i)=>{
+  o+=`<g class="bl" style="--d:${d+(4-i)*.45}s;--s:.1;--r:${-25+i*5}deg">`;
+  for(let j=0;j<n;j++){const a=(j*360/n+i*23+R()*14).toFixed(1),sx=((.92+R()*.2)*k).toFixed(2),sy=((.95+R()*.1)*k).toFixed(2);
+   o+=`<g transform="rotate(${a}) scale(${sx} ${sy})"><path d="${Pd}" fill="url(#r${i<2?'a':'b'}${p})" stroke="${sh(roses[p][0],.55)}" stroke-opacity=".62" stroke-width="1.2"/><path d="${Pd}" fill="url(#rs)" opacity=".74"/><path d="M-42-42Q-35-67-18-66M8-68Q31-73 39-48" fill="none" stroke="#fff8ed" stroke-opacity=".62" stroke-width="2.6" stroke-linecap="round"/><path d="M0-7Q-8-28-3-50M-10-12Q-22-34-17-52M10-12Q22-34 17-52" stroke="${sh(roses[p][0],.46)}" stroke-opacity=".34" fill="none" stroke-width="1.2"/></g>`}
+  o+='</g>'});
+ return o+`<g class="bl" style="--d:${d+1.9}s;--s:.1"><path d="M-8 3C-16-4-13-15-5-16C1-17 5-12 3-7C1-3-4-4-4-8C-4-11 0-12 1-9" fill="none" stroke="${sh(roses[p][0],.48)}" stroke-width="5.4" stroke-linecap="round"/><path d="M6-3C15 2 12 14 3 15C-5 16-9 10-6 5" fill="none" stroke="${roses[p][1]}" stroke-width="4.3" stroke-linecap="round"/><path d="M-6 1C-11-4-9-10-4-11" fill="none" stroke="#ffe8ec" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round"/></g></g>`}
+function lily(x,y,s,rot,j,d){
+ const T='M0 0C-21-28-38-66-6-104Q0-113 6-104C38-66 21-28 0 0Z',S='M0-4C-9-30-12-66 0-98C12-66 9-30 0-4Z';
+ let o=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" class="fsh">`;
+ for(let i=0;i<6;i++){const w=i%2?1.18:1,l=i%2?.94:1;
+  o+=`<g transform="rotate(${i*60})"><g class="bl" style="--d:${d+i*.28}s;--s:.1;--r:${i%2?-14:14}deg"><g transform="scale(${w} ${l})"><path d="${T}" fill="url(#lb${j})" stroke="${j?'#e8d8c8':'#e9a3bd'}" stroke-width=".8"/><path d="${T}" fill="url(#rs)" opacity=".4"/><path d="${S}" fill="url(#ls${j})" opacity=".92"/><path d="M0-6C-4-30-3-65 0-92M-2-15Q-8-44-7-68M2-15Q8-44 7-68" stroke="${j?'#e5d7b6':'#b30d52'}" stroke-opacity=".43" stroke-width=".85" fill="none"/><path d="M0-6V-92" stroke="${j?'#d7c7a0':'#a3124c'}" stroke-opacity=".5" stroke-width=".8"/>`;
+  for(let k=0;k<7;k++){const yy=-10-R()*70,xx=(R()-.5)*Math.sin(-yy/105*3.14)*20;o+=`<circle cx="${xx.toFixed(1)}" cy="${yy.toFixed(1)}" r="${(.9+R()*.9).toFixed(1)}" fill="${j?'#d9a0b4':'#8f0f43'}" opacity=".85"/>`}
+  o+='</g></g></g>'}
+ o+=`<g class="bl" style="--d:${d+1.9}s;--s:.1"><circle r="7" fill="#c3d96c"/><circle r="3.5" fill="#8fb34a"/>`;
+ for(let i=0;i<6;i++){const a=(i*60+20+R()*20)*Math.PI/180,l=40+R()*10,ex=(Math.sin(a)*l).toFixed(1),ey=(-Math.cos(a)*l).toFixed(1);
+  o+=`<path d="M0 0L${ex} ${ey}" stroke="#a5c75c" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="${ex}" cy="${ey}" rx="3.6" ry="10" transform="rotate(${(a*180/Math.PI).toFixed(0)} ${ex} ${ey})" fill="#a4401a" stroke="#6a2410" stroke-width=".8"/>`}
+ return o+`<path d="M0 0L-6-48" stroke="#9fc25a" stroke-width="2.2"/><circle cx="-6" cy="-50" r="4" fill="#b8508c"/></g></g>`}
+function tulip(x,y,s,rot,p,d){
+ const st=`stroke="${sh(tul[p][0],.6)}" stroke-opacity=".5" stroke-width="1.3"`;
+ return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})" class="fsh"><g class="bl" style="--d:${d}s;--s:.15"><path d="M-24 0C-34-38-20-88 0-100C20-88 34-38 24 0Z" fill="url(#tb${p})" ${st}/><path d="M-24 0C-34-38-20-88 0-100C20-88 34-38 24 0Z" fill="url(#rs)" opacity=".55"/></g>
+<g class="bl" style="--d:${d+.28}s;--s:.5"><path d="M-20 1C-39-29-34-67-15-84C-4-63-1-26-4 2Z" fill="url(#ta${p})" ${st}/><path d="M20 1C39-29 34-67 15-84C4-63 1-26 4 2Z" fill="url(#ta${p})" ${st}/></g>
+<g class="bl" style="--d:${d+.5}s;--r:26deg;--s:.5"><path d="M0 4C-46 0-52-54-36-92C-14-78 6-40 0 4Z" fill="url(#ta${p})" ${st}/><path d="M0 4C-46 0-52-54-36-92C-14-78 6-40 0 4Z" fill="url(#rs)" opacity=".55"/></g>
+<g class="bl" style="--d:${d+.5}s;--r:-26deg;--s:.5"><path d="M0 4C46 0 52-54 36-92C14-78-6-40 0 4Z" fill="url(#ta${p})" ${st}/><path d="M0 4C46 0 52-54 36-92C14-78-6-40 0 4Z" fill="url(#rs)" opacity=".55"/></g>
+<g class="bl" style="--d:${d+.9}s;--s:.6"><path d="M-30 4C-48-34-32-76 0-86C32-76 48-34 30 4C14 12-14 12-30 4Z" fill="url(#ta${p})" ${st}/><path d="M-30 4C-48-34-32-76 0-86C32-76 48-34 30 4C14 12-14 12-30 4Z" fill="url(#rs)" opacity=".45"/><path d="M-12-8C-18-34-10-60-2-76" stroke="#fff" stroke-opacity=".48" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12-6C16-30 10-54 4-68" stroke="${sh(tul[p][0],.32)}" stroke-opacity=".38" stroke-width="2" fill="none"/><path d="M-24-69Q0-91 24-69Q14-58 0-63Q-14-58-24-69Z" fill="${sh(tul[p][0],.62)}" stroke="#fff4e8" stroke-opacity=".52" stroke-width="1.5"/></g></g>`}
+const leaf=(x,y,r,s,k,d,b)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g class="bl" style="--d:${d}s;--s:.05"><path d="${b?'M0 0C-34-26-30-86 14-128C28-80 26-30 0 0Z':'M0 0C-16-22-14-60 0-92C14-60 16-22 0 0Z'}" fill="url(#lf${k})" stroke="#2c5e33" stroke-opacity=".5" stroke-width="1"/><path d="M0-4Q${b?4:0} -50 ${b?12:0} -${b?118:84}" stroke="#2c5e33" stroke-opacity=".45" fill="none"/></g></g>`;
+function bb(x,y,tx,ty,d){
+ let o=`<g transform="translate(${x} ${y})"><g class="bl" style="--d:${d}s;--s:.05"><path d="M0 0Q${tx/2+8} ${ty/2} ${tx} ${ty}" stroke="#7fa86a" stroke-width="1.2" fill="none"/>`;
+ for(let i=0;i<9;i++){const t=.45+i*.07,px=(tx*t+(R()-.5)*30).toFixed(1),py=(ty*t+(R()-.5)*30).toFixed(1);
+  o+=`<path d="M${(tx*t).toFixed(1)} ${(ty*t).toFixed(1)}L${px} ${py}" stroke="#8cb377" stroke-width=".8"/><circle cx="${px}" cy="${py}" r="${(3+R()*1.6).toFixed(1)}" fill="#fff" stroke="#f1d6df" stroke-width=".6"/><circle cx="${px}" cy="${py}" r="1" fill="#f3d27a"/>`}
+ return o+'</g></g>'}
+const FL=[['t',110,172,1,-14,4,3.2],['t',200,152,1.05,0,2,3.5],['t',292,174,1,14,1,3.9],['t',48,252,.9,-28,0,4.3],['t',352,254,.9,28,3,4.7],
+['l',132,244,.72,8,0,6.2],['l',270,246,.72,-6,1,6.7],['l',205,190,.58,0,0,7.2],['l',46,322,.46,-10,1,7.7],
+['r',70,214,.42,10,4,4.8],['r',334,218,.4,-12,3,5.2],['r',200,294,.56,0,0,5],['r',112,314,.46,-8,1,5.6],['r',288,316,.46,10,2,6]];
+function bouquet(){
+ let o='<g class="sw" style="transform-origin:200px 500px">';
+ FL.forEach(([t,x,y],i)=>{o+=`<path class="st" pathLength="1" style="--d:${(i%7)*.15}s" d="M200 430Q${(x+200)/2+(x<200?-8:8)} ${(y+430)/2} ${x} ${y}" stroke="${i%2?'#3f7d44':'#4d8f50'}" stroke-width="${t==='t'?5:4}" fill="none" stroke-linecap="round"/>`});
+ [[385,-60,1.7,0,1,1],[385,60,1.7,1,1.1,1],[390,-42,1.9,1,1.3,0],[390,42,1.9,0,1.4,0],[395,-22,1.9,0,1.5,1],[395,22,1.9,1,1.6,1],[380,-74,1.25,0,1.8,1],[380,74,1.25,1,1.9,1],[400,-30,1.1,1,2,0],[400,30,1.1,0,2.1,0]].forEach(([y,r,s,k,d,b])=>o+=leaf(200,y,r,s,k,d,b));
+ [[-170,-100,8.4],[-160,-190,8.6],[-100,-295,8.8],[100,-295,9],[160,-190,9.2],[172,-100,9.4],[0,-320,9.6]].forEach(([tx,ty,d])=>o+=bb(200,390,tx,ty,d));
+ const fn={t:tulip,l:lily,r:rose};
+ ['t','l','r'].forEach(t=>FL.filter(f=>f[0]===t).forEach(([_,x,y,s,r,v,d])=>o+=fn[t](x,y,s,r,v,d)));
+ [[-125,-30,9.2],[125,-30,9.4],[-60,-60,9.6]].forEach(([tx,ty,d])=>o+=bb(200,350,tx,ty,d));
+ o+=`<g class="bl" style="--d:9.6s;--s:.2;--t:1.2s;transform-origin:200px 515px"><path class="wp" style="--fd:9.6s;--angle:-35deg;--origin:left center" d="M46 326Q200 372 354 326L216 516H184Z" fill="url(#pc)" stroke="#d6bfa0"/><path class="wp" style="--fd:9.75s;--angle:-42deg;--origin:left center" d="M52 330Q140 366 214 378L200 516H184Q120 430 52 330Z" fill="url(#pb)" stroke="#d99fb1"/><path class="wp" style="--fd:9.85s;--angle:38deg;--origin:right center" d="M348 330Q262 362 204 378L204 516H218Q282 430 348 330Z" fill="url(#pc)" stroke="#d6bfa0"/><path d="M96 352L190 508M150 366L196 512M304 352L210 508M252 366L206 512" stroke="#c98ea0" stroke-opacity=".5" fill="none"/><path d="M46 326Q200 372 354 326" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/></g>`;
+ o+=`<g class="bl" style="--d:9.9s;--s:.15;--r:-2deg;transform-origin:200px 516px"><path class="wp" style="--fd:10s;--angle:-34deg;--origin:left center" d="M68 338Q110 363 151 376L176 514Q125 460 68 338Z" fill="#fbe8d5" stroke="#d6bfa0" stroke-width="1.2"/><path d="M70 342Q107 366 142 380M82 367Q120 405 155 458" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="2"/><path class="wp" style="--fd:10.15s;--angle:36deg;--origin:right center" d="M330 338Q286 363 248 378L226 514Q277 461 330 338Z" fill="#f5d4dd" stroke="#d99fb1" stroke-width="1.2"/><path d="M325 344Q287 369 257 381M314 369Q276 407 242 460" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/></g>`;
+ o+=`<g class="bl" style="--d:10.6s;--s:.05;--t:1.2s;transform-origin:200px 382px"><path class="rw" style="--rd:10.6s;--tilt:-10deg" d="M200 382C150 330 96 352 112 392C124 418 172 404 200 382Z" fill="url(#bw)"/><path class="rw" style="--rd:10.75s;--tilt:10deg" d="M200 382C250 330 304 352 288 392C276 418 228 404 200 382Z" fill="url(#bw)"/><path class="rw" style="--rd:10.9s;--tilt:-8deg" d="M200 382C186 420 168 452 142 480L170 476L178 498C198 462 210 424 206 388Z" fill="url(#bw)"/><path class="rw" style="--rd:11.05s;--tilt:8deg" d="M200 382C216 420 238 452 262 484L236 480L226 502C206 466 192 424 194 388Z" fill="url(#bw)"/><path d="M200 382C160 350 128 362 124 388M200 382C240 350 272 362 276 388" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none"/><path class="rw" style="--rd:11.2s" d="M200 370C187 373 185 393 200 401C215 393 213 373 200 370Z" fill="#9e2448" stroke="#f59db5" stroke-opacity=".7" stroke-width="2"/><ellipse class="rw" style="--rd:11.2s" cx="200" cy="384" rx="15" ry="13" fill="#8c1a3c"/><ellipse cx="195" cy="378" rx="4" ry="2" fill="#ffb5c8" opacity=".8"/></g>`;
+ o+=`<g class="bl" style="--d:11.2s;--s:.2;transform-origin:262px 436px"><path d="M206 390Q250 400 262 430" stroke="#8c1a3c" fill="none" stroke-width="1.4"/><g transform="translate(268 456) rotate(14)"><rect x="-49" y="-20" width="98" height="40" rx="5" fill="#fff7ea" stroke="#8c1a3c" stroke-width="1.2"/><circle cy="-14" r="2.6" fill="#f3d7dd" stroke="#8c1a3c"/><text y="7" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="14" fill="#6d1230">For my bachuu ♡</text></g></g>`;
+ return `<svg viewBox="0 0 400 520" role="img" aria-label="A bouquet of roses, lilies and tulips">${o}</g></svg>`}
+const BQ=bouquet();$('#bq').innerHTML=BQ;$('#bq5').innerHTML=BQ;
+/* ---------- characters ---------- */
+function ch(f,l,n,bun){
+ const fur=bun?'url(#bunnyfur)':'url(#bearfur)',belly=bun?'url(#bunnybelly)':'url(#bearbelly)',edge=`stroke="${n}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`,ink='#3a2529';
+ const eye=x=>`<g><path d="M${x-5} -84Q${x} -88 ${x+5} -84" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="${x}" cy="-78" rx="4.4" ry="6.3" fill="${ink}"/><ellipse cx="${x-1.4}" cy="-80" rx="1.5" ry="2.1" fill="#fff"/></g>`;
+ const ear=bun?`<path d="M-25-103C-39-126-36-158-22-165C-8-158-8-126-11-104Z" fill="${fur}" ${edge}/><path d="M-24-119C-31-140-28-153-22-156C-16-147-16-131-16-116Z" fill="url(#earpink)"/><path d="M15-104C8-131 13-162 28-165C40-156 36-126 26-101Z" fill="${fur}" ${edge}/><path d="M20-119C16-142 22-155 28-157C34-146 31-129 25-115Z" fill="url(#earpink)"/>`:`<path d="M-37-100C-52-108-48-129-34-136C-21-139-15-123-18-108Z" fill="${fur}" ${edge}/><path d="M18-108C14-125 21-139 35-136C50-130 50-109 37-100Z" fill="${fur}" ${edge}/><path d="M-38-112Q-33-130-24-122" fill="none" stroke="#f4c3ad" stroke-width="4" stroke-linecap="round"/><path d="M26-122Q36-131 42-113" fill="none" stroke="#f4c3ad" stroke-width="4" stroke-linecap="round"/>`;
+ const arms=(side)=>`<g class="${side}" style="transform-origin:${side==='ar'?'29px -62px':'-29px -62px'}"><path d="${side==='ar'?'M24-68C41-76 54-66 53-52C53-41 44-34 34-38L20-50Z':'M-24-68C-41-76-54-66-53-52C-53-41-44-34-34-38L-20-50Z'}" fill="${fur}" ${edge}/><path d="${side==='ar'?'M38-42Q45-47 49-41M35-39Q40-35 44-39':'M-38-42Q-45-47-49-41M-35-39Q-40-35-44-39'}" fill="none" stroke="${n}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+ return `<g class="character ${bun?'bunny-figure':'bear-figure'}"><path class="ground-shadow" d="M-38 0Q0-12 38 0Q0 8-38 0Z" fill="#795650" opacity=".12"/>${arms('al')}<path class="body" d="M-31-69C-43-56-41-34-28-23C-16-12 16-12 28-23C41-35 43-57 31-69C17-82-17-82-31-69Z" fill="${fur}" ${edge}/><path d="M-17-60C-23-51-21-35-13-29C-6-24 7-24 14-29C22-35 23-51 17-60Q0-70-17-60Z" fill="${belly}" stroke="${bun?'#e1d0be':'#d7ad87'}" stroke-width="1.2"/><path d="M-22-22Q-27-12-19-8Q-8-4-7-17M22-22Q27-12 19-8Q8-4 7-17" fill="none" stroke="${n}" stroke-width="1.6" stroke-linecap="round"/>${arms('ar')}<g class="hd" style="transform-origin:0 -80px">${ear}<path d="M-39-88C-49-97-47-116-35-125C-30-139-11-145 0-138C18-144 38-131 38-115C50-104 48-84 34-74C17-61-18-62-34-75Z" fill="${fur}" ${edge}/><path d="M-18-78C-16-92-7-96 0-92C8-97 19-91 19-78C17-68 8-64 0-67C-9-64-17-69-18-78Z" fill="${belly}" stroke="${bun?'#e1d0be':'#d7ad87'}" stroke-width="1.2"/><g class="eye-open">${eye(-17)}${eye(17)}</g><g class="eye-closed"><path d="M-23-78Q-17-72-11-78M11-78Q17-72 23-78" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/></g><path class="cheek" d="M-34-76Q-27-83-19-76Q-27-68-34-76M19-76Q27-83 34-76Q27-68 19-76" fill="url(#softblush)" opacity=".72"/><path d="M-5-79Q0-84 5-79Q4-73 0-72Q-4-73-5-79Z" fill="${ink}"/><path d="M0-72Q-1-67-6-67M0-72Q1-67 6-67" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/><path class="kiss-mouth" d="M-6-69Q0-62 6-69" fill="none" stroke="#8c4352" stroke-width="2" stroke-linecap="round" opacity="0"/><path d="M-28-104Q-22-107-17-104M17-104Q22-107 28-104" fill="none" stroke="${n}" stroke-width="1.7" stroke-linecap="round"/></g>${bun?'<path d="M-31-126C-40-139-24-145-19-135C-14-145 2-138-7-127C-14-121-24-121-31-126Z" fill="#e890a7" stroke="#c66d85" stroke-width="1.5"/><path d="M-21-131L-18-124" stroke="#ffe8ec" stroke-width="1.5" stroke-linecap="round"/>':'<path d="M-11-28Q0-20 11-28L7-20H-7Z" fill="#a96c45" stroke="#935832" stroke-width="1.2"/><path d="M0-25V-21" stroke="#ffe4cf" stroke-width="1.2"/>'}</g>`;
+}
+const BROWN=()=>ch('#cf9466','#edc29a','#a8683f'),CREAM=()=>ch('#fcefe0','#fffaf3','#d2b79c',1);
+const mini=k=>{const pr={letter:'<g transform="translate(0 -40)"><rect x="-22" y="-14" width="44" height="30" rx="3" fill="#fffaf0" stroke="#c9a9a0"/><path d="M-22-14L0 4L22-14" fill="none" stroke="#c9a9a0"/><path d="M0 2c-4-5-9-1-3 5l3 3l3-3c6-6 1-10-3-5z" fill="#e5254f"/></g>',flowers:'<g transform="translate(0 -44)"><path d="M-6 22L0 0M6 22L0 0" stroke="#4f8a4b" stroke-width="3"/><circle cx="-13" cy="-6" r="9" fill="#e84a7a"/><circle cx="0" cy="-15" r="10" fill="#ffd34e"/><circle cx="13" cy="-6" r="9" fill="#a974e8"/><circle cx="-6" cy="-1" r="5" fill="#fff"/><circle cx="7" cy="0" r="5" fill="#fff"/></g>',none:''}[k];return `<svg class="mb" viewBox="-58 -138 116 146" aria-hidden="true">${BROWN()}${pr}</svg>`};
+$('#bear1').innerHTML=mini('letter');$('#bear2').innerHTML=mini('flowers');$$('.stk').forEach(e=>e.innerHTML=mini(e.dataset.k));
+
+/* Coordinated illustrated poses. All coordinates are in the same SVG viewBox. */
+const poseEase=t=>t*t*(3-2*t);
+const mix=(a,b,t)=>Array.isArray(a)?(a.length===3&&typeof a[2]==='number'&&typeof b[2]==='number'
+ ?[mix(a[2]===0?b[0]:a[0],b[2]===0?a[0]:b[0],t),mix(a[2]===0?b[1]:a[1],b[2]===0?a[1]:b[1],t),mix(a[2],b[2],t)]
+ :a.map((x,i)=>mix(x,b[i],t))):a+(b-a)*t;
+const xy=(a,x,y)=>{const r=a[2]*Math.PI/180,k=a[3];return [a[0]+k*(x*Math.cos(r)-y*Math.sin(r)),a[1]+k*(x*Math.sin(r)+y*Math.cos(r))]};
+const actor=(x,y,rot=0,scale=1,face=0,eyes=0,kiss=0,head=0,lift=0)=>[x,y,rot,scale,face,eyes,kiss,head,lift];
+const baseA=actor(165,220,0,1.16,.32),baseB=actor(346,223,0,.91,-.32);
+const NULL=[0,0,0];
+const poseMake=(a=baseA,b=baseB,al=NULL,ar=NULL,bl=NULL,br=NULL,prop=[260,220,0,0,0],heart=[260,90,0])=>[a,b,al,ar,bl,br,prop,heart];
+const paw=(x,y)=>[x,y,1];
+const neutral=poseMake();
+const hug=poseMake(actor(205,220,7,1.16,.65,1),actor(292,222,-8,.91,-.6,1),paw(272,205),paw(312,209),paw(192,205),paw(232,207),[260,220,0,0,0],[260,86,1]);
+const fore=poseMake(actor(235,212,12,1.16,.95,1,1,-18),actor(315,245,-6,.91,-.35,1),NULL,paw(302,229),paw(271,220),NULL,[260,220,0,0,0],[291,132,.75]);
+const cheek1=poseMake(actor(214,222,9,1.16,1,1,1,0),actor(308,223,-8,.91,-.65,1),NULL,paw(279,213),paw(255,214),NULL,[260,220,0,0,0],[276,151,.65]);
+const cheek2=poseMake(actor(223,222,13,1.16,1,1,1,-6),actor(308,223,10,.91,.85,1),NULL,paw(283,215),paw(262,213),NULL,[260,220,0,0,0],[296,151,.7]);
+const handOffer=poseMake(actor(180,220,0,1.16,.85),actor(337,222,0,.91,-.7),NULL,paw(249,201),paw(249,201),NULL);
+const handContact=poseMake(actor(200,226,24,1.13,1,1,1,4),actor(330,222,0,.91,-.7,1),paw(232,171),paw(242,180),paw(239,177),NULL,[260,220,0,0,0],[239,154,.7]);
+const handEnd=poseMake(actor(200,225,12,1.16,.75,1),actor(330,222,0,.91,-.65,1),paw(234,167),paw(244,175),paw(242,172),NULL,[260,220,0,0,0],[239,154,.7]);
+const godiPrep=poseMake(actor(177,223,10,1.16,.8),actor(307,229,-4,.91,-.55),paw(255,190),paw(318,235),paw(228,153),NULL);
+const godiLiftMid=poseMake(actor(183,229,5,1.16,.65),actor(292,195,-4,.91,-.35,1,0,0,.32),paw(249,190),paw(300,197),paw(229,146),paw(256,145));
+const godiLift=poseMake(actor(190,229,2,1.16,.55,1),actor(280,177,-4,.91,-.28,1,0,0,.58),paw(251,187),paw(306,191),paw(224,143),paw(250,142),[260,220,0,0,0],[345,83,.8]);
+const godiHug=poseMake(actor(194,229,7,1.16,.65,1,1,-5),actor(280,177,-4,.91,-.28,1,0,0,.58),paw(251,187),paw(306,191),paw(224,143),paw(250,142),[260,220,0,0,0],[345,83,.8]);
+const pat=poseMake(actor(207,220,0,1.16,.7,1),actor(309,224,-4,.91,-.25,1),NULL,paw(304,123),NULL,NULL,[260,220,0,0,0],[350,88,.65]);
+const patUp=poseMake(actor(207,220,0,1.16,.7),actor(309,224,-4,.91,-.25,1),NULL,paw(300,72));
+const giftHidden=poseMake(actor(183,220,0,1.16,.6),baseB,paw(127,225),NULL,NULL,NULL,[127,225,.7,1,0]);
+const giftOffer=poseMake(actor(186,220,0,1.16,.7),actor(334,223,0,.91,-.6),paw(247,220),paw(282,220),paw(272,220),NULL,[265,212,1,1,0]);
+const giftEnd=poseMake(actor(198,220,0,1.16,.5,1),actor(316,223,0,.91,-.5,1),NULL,NULL,paw(290,217),paw(342,217),[316,211,1,1,0],[310,82,.7]);
+const extraEnd=poseMake(actor(201,220,6,1.16,.5,1),actor(299,223,-6,.91,-.5,1),paw(265,204),paw(315,202),paw(198,205),paw(279,210),[260,232,.85,1,1],[260,78,1]);
+const solo=actor(260,220,0,1.2,0), invisible=actor(700,223,0,.91);
+const kissReady=poseMake(solo,invisible,NULL,paw(263,169));
+const kissTouch=poseMake(actor(260,220,0,1.2,0,1,1),invisible,NULL,paw(263,169),NULL,NULL,[260,220,0,0,0],[260,145,.45]);
+const kissOut=poseMake(actor(260,220,0,1.2,0,1,1),invisible,NULL,paw(314,151),NULL,NULL,[260,220,0,0,0],[300,116,1]);
+const rest=poseMake(actor(204,220,5,1.16,.5,1),actor(292,223,-12,.91,-.25,1),NULL,paw(310,196),paw(230,204),NULL,[260,220,0,0,0],[258,87,.75]);
+const hugOpen=poseMake(actor(192,220,0,1.16,.6),actor(330,223,0,.91,-.6),paw(125,167),paw(263,170));
+const sequences={
+ hug:[[0,neutral],[.24,hugOpen],[.55,hug],[.66,poseMake(hug[0],hug[1],hug[2],paw(307,196),hug[4],hug[5],hug[6],hug[7])],[.77,hug],[.86,poseMake(hug[0],hug[1],hug[2],paw(307,196),hug[4],hug[5],hug[6],hug[7])],[1,hug]],
+ forehead:[[0,neutral],[.35,poseMake(actor(195,220,6,1.16,.85),actor(325,230,-5,.91,-.3),NULL,paw(290,182))],[.68,fore],[1,fore]],
+ cheeks:[[0,neutral],[.27,cheek1],[.42,cheek1],[.57,poseMake(actor(206,221,0,1.16,.65),actor(314,224,0,.91,.1),NULL,paw(273,210))],[.82,cheek2],[1,cheek2]],
+ hand:[[0,neutral],[.28,handOffer],[.40,poseMake(handOffer[0],handOffer[1],NULL,paw(247,200),paw(247,200))],[.65,handContact],[.82,handContact],[1,handEnd]],
+ godi:[[0,neutral],[.18,hugOpen],[.38,godiPrep],[.55,godiLiftMid],[.73,godiLift],[.88,godiHug],[1,godiLift]],
+ pat:[[0,neutral],[.25,patUp],[.38,pat],[.49,patUp],[.60,pat],[.71,patUp],[.82,pat],[1,pat]],
+ chocolate:[[0,neutral],[.23,giftHidden],[.55,giftOffer],[1,giftEnd]],
+ extra:[[0,neutral],[.35,giftOffer],[.65,poseMake(giftEnd[0],giftEnd[1],giftEnd[2],giftEnd[3],giftEnd[4],giftEnd[5],[316,211,1,1,1],[315,90,1])],[1,extraEnd]],
+ kiss:[[0,poseMake(solo,invisible)],[.2,kissReady],[.36,kissTouch],[.58,kissOut],[.72,kissOut],[1,poseMake(solo,invisible)]],
+ 'comfort-tired':[[0,neutral],[.4,patUp],[.6,pat],[1,rest]],
+ 'comfort-rough':[[0,neutral],[.45,hug],[1,rest]],
+ 'comfort-love':[[0,neutral],[.55,fore],[1,fore]],
+ final:[[0,godiLift],[1,godiLift]]
+};
+const durations={hug:3000,forehead:2800,cheeks:3500,hand:3400,godi:4500,pat:3200,chocolate:3000,extra:3300,kiss:1250,'comfort-tired':3200,'comfort-rough':3000,'comfort-love':2800,final:1};
+function getPose(action,t){const seq=sequences[action]||sequences.hug;for(let i=1;i<seq.length;i++){if(t<=seq[i][0])return mix(seq[i-1][1],seq[i][1],poseEase((t-seq[i-1][0])/(seq[i][0]-seq[i-1][0])))}return seq.at(-1)[1]}
+const fnum=v=>Math.round(v*10)/10;
+const point=p=>p.map(fnum).join(' ');
+const colors=b=>b?['url(#bunnyfur)','#baa18d','url(#bunnybelly)']:['url(#bearfur)','#875133','url(#bearbelly)'];
+function limb(a,target,right,b){
+ const [fur,edge]=colors(b),root=xy(a,right?26:-26,-27),natural=xy(a,right?38:-38,8);
+ const end=[mix(natural[0],target[0],target[2]),mix(natural[1],target[1],target[2])];
+ const elbow=[(root[0]+end[0])/2+(right?7:-7)*a[3],(root[1]+end[1])/2+9*a[3]];
+ const d=`M${point(root)} Q${point(elbow)} ${point(end)}`,w=23*a[3];
+ return `<path d="${d}" fill="none" stroke="${edge}" stroke-width="${w+3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${fur}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${fnum(end[0])}" cy="${fnum(end[1])}" r="${fnum(w*.45)}" fill="${fur}" stroke="${edge}" stroke-width="2"/><path d="M${fnum(end[0]-4)} ${fnum(end[1]+1)}q2 3 4 0m1 0q2 3 4 0" fill="none" stroke="#916a62" stroke-width="1.3" stroke-linecap="round"/>`;
+}
+function body(a,b){const [fur,edge,belly]=colors(b),r=a[2],s=a[3];return `<g transform="translate(${a[0]} ${a[1]}) rotate(${r}) scale(${s})" stroke="${edge}" stroke-width="2.6" stroke-linejoin="round">
+ <ellipse cx="-20" cy="40" rx="18" ry="13" fill="${fur}" transform="rotate(-12 -20 40)"/><ellipse cx="20" cy="40" rx="18" ry="13" fill="${fur}" transform="rotate(12 20 40)"/>
+ <path d="M-28-43 C-43-26-43 6-34 24 Q-24 43 0 40 Q24 43 34 24 C43 6 43-26 28-43 Q0-58-28-43Z" fill="${fur}"/>
+ <ellipse cx="0" cy="3" rx="25" ry="30" fill="${belly}" stroke="none"/>
+ ${b?'<path d="M0-2C-11-15-25 2 0 20C25 2 11-15 0-2Z" fill="#f19aaf" stroke="#d86c8f" stroke-width="1.7"/>':''}
+ </g>`}
+function head(a,b){const [fur,edge,belly]=colors(b),h=xy(a,0,-65),s=a[3],face=a[4],eye=a[5],kiss=a[6],rot=a[2]+a[7],fx=face*19;
+ const ear=b?`<ellipse cx="-22" cy="-65" rx="13" ry="36" fill="${fur}" transform="rotate(-10 -22 -65)"/><ellipse cx="21" cy="-65" rx="13" ry="36" fill="${fur}" transform="rotate(12 21 -65)"/><ellipse cx="-22" cy="-65" rx="6" ry="27" fill="#f3a0b7" stroke="none" transform="rotate(-10 -22 -65)"/><ellipse cx="21" cy="-65" rx="6" ry="27" fill="#f3a0b7" stroke="none" transform="rotate(12 21 -65)"/>`:`<circle cx="-34" cy="-36" r="17" fill="${fur}"/><circle cx="34" cy="-36" r="17" fill="${fur}"/><circle cx="-34" cy="-36" r="9" fill="#f0bcaa" stroke="none"/><circle cx="34" cy="-36" r="9" fill="#f0bcaa" stroke="none"/>`;
+ const eyes=[fx-17,fx+17].map((x,i)=>{let op=(i===0&&face>.65)||(i===1&&face<-.65)?Math.max(0,1-(Math.abs(face)-.65)/.35):1;return `<g opacity="${op}"><g opacity="${1-eye}"><ellipse cx="${x}" cy="-5" rx="4.7" ry="6.3" fill="#3c2529" stroke="none"/><circle cx="${x-1.4}" cy="-7" r="1.5" fill="white" stroke="none"/></g><path d="M${x-6} -4Q${x} 4 ${x+6} -4" fill="none" stroke="#3c2529" stroke-width="2.5" opacity="${eye}"/></g>`}).join('');
+ return `<g transform="translate(${point(h)}) rotate(${rot}) scale(${s})" stroke="${edge}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${ear}
+ <path d="M-43-12C-47-39-25-49 0-48C25-49 47-39 43-12C50 13 34 37 0 38C-34 37-50 13-43-12Z" fill="${fur}"/>
+ <ellipse cx="${fx+face*8}" cy="12" rx="22" ry="19" fill="${belly}" stroke="none"/>
+ <ellipse cx="${fx-27}" cy="11" rx="9" ry="5.7" fill="#ee8ba3" opacity=".8" stroke="none"/><ellipse cx="${fx+25}" cy="11" rx="9" ry="5.7" fill="#ee8ba3" opacity="${.8*(1-Math.abs(face)*.7)}" stroke="none"/>
+ ${eyes}<path d="M${fx+face*8-4} 5q4-5 8 0q-4 7-8 0" fill="#54343b" stroke="none"/>
+ <g opacity="${1-kiss}"><path d="M${fx+face*8} 10q-3 9-9 4m9-4q3 9 9 4" fill="none" stroke="#59333b" stroke-width="2"/></g>
+ <ellipse cx="${fx+face*12}" cy="18" rx="5" ry="3.4" fill="#b34763" stroke="#693a43" stroke-width="1.3" opacity="${kiss}"/>
+ <path d="M-30-28Q-18-39-10-39" fill="none" stroke="#fff7e9" stroke-opacity=".8" stroke-width="3.2"/>
+ ${b?'<g transform="translate(30 -48) rotate(12)" stroke="#c34d79" stroke-width="1.7"><path d="M0 0C-20-18-25 9-3 6C-5 23 23 15 7 0Z" fill="#f17da8"/><circle r="5" fill="#f6a3bc"/></g>':''}</g>`}
+function shadow(a,b){return `<ellipse cx="${a[0]}" cy="274" rx="${40*a[3]}" ry="7" fill="#77564b" opacity="${.12*(1-a[8])}"/>`}
+const heartPath='M0 0C-12-15-30 2 0 24C30 2 12-15 0 0Z';
+function drawPose(p){const [a,b,al,ar,bl,br,g,h]=p;
+ const carryMode=b[8]>.12;
+ const prop=g[3]?`<g transform="translate(${g[0]} ${g[1]}) scale(${g[2]})" opacity="${g[3]}"><rect x="-25" y="-11" width="50" height="34" rx="5" fill="#a56353" stroke="#774235" stroke-width="2"/><path d="M-21-3H21V17H-21Z" fill="#744238"/><path d="M-17 0h13v12h-13zm21 0h13v12H4z" fill="#c88f68"/><g transform="translate(0 -${g[4]*23}) rotate(${-g[4]*25})"><rect x="-28" y="-18" width="56" height="15" rx="4" fill="#d58d87" stroke="#995950" stroke-width="2"/><path d="M0-18C-21-38-27-14 0-18C27-14 21-38 0-18" fill="#f4cd82" stroke="#c69a57" stroke-width="2"/></g><path d="M0-3V23" stroke="#f5cf83" stroke-width="5"/>${g[4]?`<path d="${heartPath}" transform="translate(0 -58) scale(${g[4]*1.2})" fill="#f08aa9" stroke="#d35780" stroke-width="2"/>`:''}</g>`:'';
+ const visibleB=b[0]<550;
+ return `${shadow(a,false)}${visibleB?shadow(b,true):''}
+ ${!carryMode?limb(a,al,false,false):''}${visibleB&&!carryMode?limb(b,br,true,true):''}
+ ${body(a,false)}
+ ${carryMode?limb(a,al,false,false):''}
+ ${visibleB?body(b,true):''}
+ ${visibleB?head(b,true):''}${head(a,false)}
+ ${prop}
+ ${limb(a,ar,true,false)}${visibleB?limb(b,bl,false,true)+(carryMode?limb(b,br,true,true):''):''}
+ ${h[2]>.001?`<g transform="translate(${h[0]} ${h[1]}) scale(${h[2]})"><path d="${heartPath}" fill="#ec7299" stroke="#c65378" stroke-width="1.8"/><path d="${heartPath}" transform="translate(31 -15) scale(.45)" fill="#eaa7bb"/><path d="M-19-13l2-5 2 5 5 2-5 2-2 5-2-5-5-2z" fill="#f3c96e"/><path d="M33 8l1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5z" fill="#f3c96e"/></g>`:''}`;
+}
+function renderCouple(action,thumbnail=false){const p=getPose(action,1);return `<svg class="new-love-stage" viewBox="0 0 520 310" role="img" aria-label="Brown teddy bear and cream bunny" preserveAspectRatio="xMidYMid meet"><ellipse cx="260" cy="277" rx="205" ry="12" fill="#956e5f" opacity=".08"/><g class="pose-art">${drawPose(p)}</g><g class="kiss-particle-layer"></g></svg>`}
+let poseRAF=0,poseVersion=0;
+function stopPose(){++poseVersion;if(poseRAF)cancelAnimationFrame(poseRAF);poseRAF=0}
+function animatePose(action,onComplete){stopPose();const art=popupStage.querySelector('.pose-art');if(!art){if(onComplete)onComplete();return}const version=poseVersion,d=durations[action]||3000;
+ art.innerHTML=drawPose(getPose(action,0));const start=performance.now();
+ function frame(now){if(version!==poseVersion||!art.isConnected)return;const t=Math.min(1,(now-start)/d);art.innerHTML=drawPose(getPose(action,t));if(t<1)poseRAF=requestAnimationFrame(frame);else{poseRAF=0;if(onComplete)onComplete()}}
+ poseRAF=requestAnimationFrame(frame);
+}
+const stickerItems=[
+ {key:'hug',title:'Ek tight wali huggie',caption:'arms full of love',scene:'hug',message:'Aajao meri bachuu, ek bohot tight wali huggie aapke liye. Kaash abhi sach mein aapko apni baahon mein le pata.',color:'#fff0ea',icon:'hug'},
+ {key:'forehead',title:'Forehead kissie',caption:'one soft kissie',scene:'forehead',message:'MUAHHH, ek pyaari si forehead kissie meri jaanuu ke liye.',color:'#fff5d8',icon:'forehead'},
+ {key:'cheeks',title:'Dono cheeks pe kissies',caption:'left, then right',scene:'cheeks',message:'Ye lo iss pyaare se cheek pe ek kissie, aur ek dusre cheek pe bhi. MUAHHH.',color:'#fce9f0',icon:'cheeks'},
+ {key:'hand',title:'Haath pe kissie',caption:'a shy little promise',scene:'hand',message:'Ye wali January mein asli mein bhi deni hai meri jaanuu ko. Bas iss baar mere haath zyada na kaanpein hehe.',color:'#f1eafb',icon:'hand'},
+ {key:'godi',title:'Godi mein aajao',caption:'a hug while I lift you',scene:'godi',message:'Aajao meri bachuu, aapko apni godi mein uthake bohot saara pyaar karu. Abhi toh virtual wali godi hai, asli wali bhi milegi aapko hehe.',color:'#fff0db',icon:'carry'},
+ {key:'pat',title:'Aley meri bachuu',caption:'gentle head pats',scene:'pat',message:`Aley meri pyaari si bachuu. Aap bohot acha kar rahi ho jaanuu. I'm so proud of you.`,color:'#edf3e6',icon:'pat'},
+ {key:'chocolate',title:'Bachuu ki chijji',caption:'a tiny surprise',scene:'chocolate',message:'Meri bachuu ke liye yummy chijji. Asli wali bhi khilaunga aapko.',color:'#f9eddf',icon:'chocolate'},
+ {key:'kiss',title:'Unlimited kissies',caption:'mwah, whenever you like',scene:'kiss',message:'MUAHHH',color:'#fce8ef',icon:'kiss'},
+ {key:'extra',title:'Thoda sa extra pyaar',caption:'just because you',scene:'extra',message:`Just because you're you, meri jaanuu. Aapko pyaar karne ke liye mujhe kisi special reason ki zarurat nahi hai.`,color:'#f0eafa',icon:'gift'}
+];
+const comfortItems=[
+ {key:'tired',title:"I'm tired",caption:'a soft little pause',scene:'comfort-tired',message:`Aley meri bachuu, thoda aaram karlo. Aapko har din sab kuch karne ki zarurat nahi hai. I'm proud of you.`,color:'#eff3e5',icon:'pat'},
+ {key:'missing',title:"I'm missing you",caption:'come here, jaanuu',scene:'hug',message:'Kaash abhi aapke paas hota jaanuu. Abhi ke liye ek tight wali virtual huggie lelo.',color:'#fff0ea',icon:'hug'},
+ {key:'difficult',title:'I had a difficult day',caption:'you can rest here',scene:'comfort-rough',message:`Koi baat nahi meri jaanuu. Ek difficult day doesn't take away from how wonderful you are. Apne saath thoda pyaar se rehna.`,color:'#f2edfa',icon:'comfort'},
+ {key:'love',title:'Just wanted some love',caption:'no reason needed',scene:'comfort-love',message:'Aley meri pyaari si bachuu. Ye lo bohot saara pyaar, bina kisi reason ke.',color:'#fff4df',icon:'gift'}
+];
+function stickerArt(item){return renderCouple(item.scene,true).replace('class="new-love-stage"','class="sticker-art"').replace('role="img" aria-label="Brown teddy bear and cream bunny"','aria-hidden="true"')}
+function addSticker(item,grid){
+ const button=document.createElement('button');button.type='button';button.className='sticker-tile';button.style.setProperty('--tile',item.color);button.setAttribute('aria-label',item.title+'. '+item.caption);
+ button.innerHTML=stickerArt(item)+`<span class="sticker-caption">${item.title}</span><span class="sticker-hint">${item.caption}</span>`;
+ button.addEventListener('click',()=>openLove(item));grid.appendChild(button)
+}
+stickerItems.forEach(item=>addSticker(item,$('#affectionGrid')));
+comfortItems.forEach(item=>addSticker(item,$('#comfortGrid')));
+$('#st3').innerHTML=renderCouple('final');
+const loveModal=$('#loveModal'),loveDialog=loveModal.querySelector('.love-dialog'),popupStage=$('#popupStage'),loveTitle=$('#loveTitle'),loveMessage=$('#loveMessage'),moreKissies=$('#moreKissies');
+const kissMessages=['MUAHHH','Ek aur kissie meri bachuu ke liye.','Ye wali extra thi hehe.','Aur ek meri madam ji ke liye.','Aley kitni pyaari ho aap.','Ab ek aur, kyuki mann nahi bhara.','Meri prettiest little girl ke liye.'];
+let activeLove=null,focusReturn=null,savedScroll=0,bodyStyle=null,lastKissMessage='',modalFocusFrame=0,kissQueue=0,kissInProgress=false;
+function clearPopup(){
+ stopPose();
+ kissQueue=0;kissInProgress=false;
+ popupStage.querySelectorAll('*').forEach(node=>(node.getAnimations?.()||[]).forEach(animation=>animation.cancel()));
+ popupStage.innerHTML=''
+}
+function randomKissMessage(){
+ let next;do{next=kissMessages[Math.random()*kissMessages.length|0]}while(next===lastKissMessage);lastKissMessage=next;loveMessage.textContent=next
+}
+function sendKiss(){
+ if(!activeLove||activeLove.key!=='kiss')return;
+ randomKissMessage();
+ if(kissInProgress)kissQueue++;
+ else playNextKiss();
+ const layer=popupStage.querySelector('.kiss-particle-layer');if(!layer)return;
+ const live=layer.querySelectorAll('.kiss-particle');
+ if(live.length>=18){live[0].querySelectorAll('*').forEach(node=>(node.getAnimations?.()||[]).forEach(animation=>animation.cancel()));live[0].remove()}
+ const x=205+Math.random()*100,y=106+Math.random()*66;
+ const particle=document.createElementNS(NS,'g');particle.setAttribute('class','kiss-particle');particle.setAttribute('transform',`translate(${x} ${y})`);
+ const mover=document.createElementNS(NS,'g');mover.setAttribute('class','kiss-particle-move');
+ const heart=document.createElementNS(NS,'path');heart.setAttribute('d','M0 0C-8-9-18 1 0 15C18 1 8-9 0 0Z');heart.setAttribute('fill',['#e75275','#f08ca4','#bb9bdc'][Math.random()*3|0]);heart.setAttribute('stroke','#9f3d59');heart.setAttribute('stroke-width','1.2');mover.appendChild(heart);particle.appendChild(mover);
+ layer.appendChild(particle);
+ const animation=mover.animate([{transform:'translateY(8px) scale(.35)',opacity:0},{transform:'translateY(-8px) scale(1)',opacity:1,offset:.28},{transform:'translateY(-66px) scale(1.35)',opacity:0}],{duration:1500,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});
+ animation.onfinish=()=>particle.remove()
+}
+function playNextKiss(){
+ if(kissInProgress||!activeLove||activeLove.key!=='kiss')return;
+ kissInProgress=true;
+ animatePose('kiss',()=>{
+  kissInProgress=false;
+  if(kissQueue>0){kissQueue--;requestAnimationFrame(playNextKiss)}
+ })
+}
+function replayLove(){
+ if(!activeLove)return;
+ clearPopup();popupStage.innerHTML=renderCouple(activeLove.scene);loveTitle.textContent=activeLove.title;loveMessage.textContent=activeLove.message;moreKissies.hidden=activeLove.key!=='kiss';
+ if(activeLove.key==='kiss')sendKiss();else animatePose(activeLove.scene)
+}
+function openLove(item){
+ if(!loveModal.hidden)closeLove(false);
+ activeLove=item;focusReturn=document.activeElement;savedScroll=window.scrollY;
+ bodyStyle={position:document.body.style.position,top:document.body.style.top,width:document.body.style.width,overflow:document.body.style.overflow};
+ document.body.style.position='fixed';document.body.style.top=`-${savedScroll}px`;document.body.style.width='100%';document.body.style.overflow='hidden';
+ $$('.scene').forEach(e=>e.inert=true);loveModal.hidden=false;replayLove();modalFocusFrame=requestAnimationFrame(()=>{modalFocusFrame=0;if(!loveModal.hidden)$('#closeLove').focus()})
+}
+function closeLove(restore){
+ if(loveModal.hidden)return;
+ if(modalFocusFrame){cancelAnimationFrame(modalFocusFrame);modalFocusFrame=0}
+ clearPopup();loveModal.hidden=true;activeLove=null;$$('.scene').forEach(e=>e.inert=false);
+ if(bodyStyle){document.body.style.position=bodyStyle.position;document.body.style.top=bodyStyle.top;document.body.style.width=bodyStyle.width;document.body.style.overflow=bodyStyle.overflow;bodyStyle=null}
+ window.scrollTo(0,savedScroll);
+ if(restore!==false&&focusReturn&&focusReturn.isConnected)focusReturn.focus({preventScroll:true});
+ focusReturn=null
+}
+$('#closeLove').addEventListener('click',()=>closeLove());
+$('#replayAction').addEventListener('click',replayLove);
+moreKissies.addEventListener('click',sendKiss);
+loveModal.addEventListener('click',event=>{if(event.target===loveModal.querySelector('.love-backdrop'))closeLove()});
+loveModal.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){event.preventDefault();closeLove();return}
+ if(event.key!=='Tab')return;
+ const controls=[...loveDialog.querySelectorAll('button:not([disabled]):not([hidden])')];
+ if(!controls.length)return;
+ const first=controls[0],last=controls[controls.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+});
+/* love notes */
+const N=["Your smile is genuinely my favourite thing.","Brown became my favourite colour because of you.","I'm proud of you, even on your quietest days.","You don't have to be perfect to be loved.","I still get butterflies around you.","Your random voice notes make me so happy.","You're my favourite notification.","Aapki hasi bohot pyaari hai.","Meri madam ji is very very precious.","Sending you a little extra pyaar today."];let ln=-1;
+$('#pick').onclick=()=>{let i;do{i=Math.random()*N.length|0}while(i===ln);ln=i;$('#note').innerHTML=`<div class="note">${N[i]}</div>`;const j=$('#jar');j.classList.remove('sh');void j.offsetWidth;j.classList.add('sh')};
+/* ---------- envelopes ---------- */
+const pressed=()=>`<svg class="pf done" viewBox="0 0 140 90" aria-hidden="true">${leaf(30,86,-40,.5,0,0,0)+leaf(62,88,10,.55,1,0,1)+leaf(104,86,45,.45,0,0,0)+bb(70,86,-14,-62,0)+rose(46,50,.34,12,3,0)+rose(100,56,.26,-10,1,0)}</svg>`;
+const envIn=(a,rib)=>`<span class="e-back"></span><span class="e-letter">♡</span><span class="e-front"></span><span class="e-flap"></span>${rib?'<span class="rb rb1"></span><span class="rb rb2"></span>':''}<span class="e-addr">${a}</span><span class="seal">♥</span>`;
+$('#env1').innerHTML=envIn('To my prettiest little girl, Yusra ♡',1);
+$('#env2').innerHTML=envIn('For Yusra ♡',0)+`<span class="pfw">${pressed()}</span>`;
+$('#pf1').innerHTML=pressed();$('#pf2').innerHTML=pressed();
+function petals(el){const b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.4,cols=['#f4a6bb','#e5547a','#fbd0da','#c9b6ee'];
+ for(let i=0;i<18;i++){const e=document.createElement('i');e.className='pt';e.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[i%4]}`;$('#pet').appendChild(e);
+  const dx=(Math.random()-.5)*b.width*1.3,dy=-80-Math.random()*220;
+  e.animate([{transform:'translate(0,0) rotate(0deg) scale(.3)',opacity:0},{opacity:1,offset:.2},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*360}deg) scale(1)`,opacity:1,offset:.6},{transform:`translate(${dx*1.3}px,${dy+260}px) rotate(${Math.random()*720}deg) scale(.9)`,opacity:0}],{duration:2800+Math.random()*900,delay:i*70,easing:'ease-out',fill:'both'}).onfinish=()=>e.remove()}}
+/* ---------- scenes ---------- */
+let bloomed=0,bt,letterOpen=0,sceneTimer=0;
+$$('.scene').forEach((section,i)=>{section.tabIndex=-1;if(i){const back=document.createElement('button');back.type='button';back.className='back';back.textContent='‹ Back';back.setAttribute('aria-label','Go back to the previous scene');back.addEventListener('click',()=>show(`s${i}`));section.prepend(back)}});
+function show(id){
+ clearTimeout(sceneTimer);clearTimeout(bt);bt=0;
+ if(!loveModal.hidden)closeLove(false);
+ $$('.pt').forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.remove()});
+ if(id!=='s2'&&$('#bq').classList.contains('go')){bloomed=0;$('#bq').className='bq';setPh(0)}
+ if(id==='s1')$('#env1').classList.remove('open');
+ if(!letterOpen)$('#env2').classList.remove('open');
+ $$('.scene').forEach(s=>s.classList.toggle('on',s.id===id));
+ const target=$('#'+id);target.focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'});
+ if(id==='s2')enter2();if(id==='s3')enter3()
+}
+function setPh(n){$('#s2').dataset.ph=n;$$('#s2 [data-p]').forEach(e=>e.hidden=!e.dataset.p.includes(n))}
+function enter2(){const b=$('#bq');if(bloomed){setPh(2);b.className='bq done sway'}else{setPh(0);b.className='bq'}}
+function bloom(){clearTimeout(bt);bt=0;bloomed=0;const b=$('#bq');setPh(1);b.className='bq off';void b.offsetWidth;b.className='bq go';bt=setTimeout(finish,12800)}
+function finish(){clearTimeout(bt);bloomed=1;$('#bq').className='bq done sway';setPh(2)}
+function enter3(){$('#env2wrap').hidden=!!letterOpen;$('#paperWrap').hidden=!letterOpen}
+function openLetter(){const e=$('#env2');if(e.classList.contains('open')||letterOpen)return;e.classList.add('open');petals(e);
+ sceneTimer=setTimeout(()=>{letterOpen=1;enter3();scrollTo({top:0,behavior:'smooth'});$('#paperWrap').focus({preventScroll:true})},2200)}
+$('#paperWrap').tabIndex=-1;
+$('#env1').onclick=function(){if(this.classList.contains('open'))return;this.classList.add('open');petals(this);sceneTimer=setTimeout(()=>show('s2'),2900)};
+$('#bloomBtn').onclick=bloom;$('#skipBtn').onclick=finish;$('#replay').onclick=bloom;
+$('#toLetter').onclick=()=>show('s3');$('#env2').onclick=openLetter;$('#toKiss').onclick=()=>show('s4');$('#toEnd').onclick=()=>show('s5');
+$('#a1').onclick=()=>show('s2');$('#a2').onclick=()=>show('s3');$('#a3').onclick=()=>show('s4');
+</script>
+</body></html>
